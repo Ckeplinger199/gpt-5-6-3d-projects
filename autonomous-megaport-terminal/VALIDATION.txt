@@ -1,0 +1,45 @@
+AUTONOMOUS MEGAPORT CONTAINER TERMINAL — SECOND-PASS VALIDATION
+
+Build and dependency validation
+- npm install: PASS
+- npm audit result at installed dependency versions: 0 vulnerabilities
+- Vite production build: PASS
+- Source modules transformed: 37
+- Production JavaScript bundle: 682.91 kB / 176.66 kB gzip
+- Production CSS bundle: 12.00 kB / 3.48 kB gzip
+- External models, textures, images, and remote asset URLs: NONE
+
+Chromium WebGL runtime validation
+- WebGL 2 initialization: PASS
+- Render canvas: 1440 × 900, nonblank, context not lost
+- Animated render comparison: PASS; visible frame changes while operations run
+- Browser page console errors and warnings: 0
+- Desktop viewport 1440 × 900: PASS
+- Intermediate viewport 1024 × 768: PASS; panels clear the wrapped top bar and telemetry remains scrollable
+- Mobile viewport 390 × 844: PASS; scene, status, controls, map, and event panels are individually accessible without horizontal overflow
+- Overview, gate, yard, quay, ship, truck-follow, top-down, and cinematic cameras: PASS
+- OrbitControls pointer interaction: PASS
+- 3D hotspot selection: PASS
+
+Operational workflow validation
+- Start, pause, resume, speed range, day/night, audio mute, and auto/manual toggles: PASS
+- All six scenarios: PASS
+- Immediate high-wind telemetry and safety state: PASS
+- Manual AGV dispatch through the lane graph: PASS
+- Manual crane gantry, trolley, and hoist jogging: PASS
+- Manual spreader attach and release: PASS
+- Container-priority update and live canvas-label refresh: PASS
+- Accelerated continuous validation window: 400.44 simulated seconds
+- Containers processed into yard: 19
+- Containers loaded to vessel: 9
+- Gate arrival, OCR/RFID scan, weighing, route assignment, yard crane lock, stack placement, vessel loading request, yard retrieval, quay hoist, ship placement, and cycle completion: PASS
+- Telemetry, diagnostics events, route lines, minimap, and ship manifest updates: PASS
+
+Safety and reset validation
+- Emergency stop latches: PASS
+- Truck speeds immediately report zero: PASS
+- AGV and crane beacons switch to emergency red: PASS
+- Scanner effects stop: PASS
+- Simulation time remains frozen: PASS
+- Start cannot clear the latch: PASS
+- Reset reloads a clean READY terminal with zero processed and zero simulated loads: PASS

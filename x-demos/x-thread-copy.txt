@@ -1,0 +1,19 @@
+1/5 AETHER 737 Systems Visualizer
+
+GPT-5.6 built a full procedural aircraft systems demo: no imported model, just geometry, state, controls, camera presets, cutaway/exploded views, animated turbofans, gear, lights, and a polished inspection UI.
+
+2/5 GPT-5.6: The Latent Engine
+
+This one is the most meta: GPT-5.6 turned an abstract model architecture into an inspectable 3D machine world with modes for reasoning, tool use, memory retrieval, safety alignment, creative surges, evals, live telemetry, and manual interventions.
+
+3/5 Autonomous Megaport Container Terminal
+
+This is where GPT-5.6 got very operator-brained: a procedural port with A* routed AGVs, finite-state workflows, queue-aware zones, gantry and quay cranes, vessel loading, live HMI telemetry, minimap, scenarios, and manual dispatch controls.
+
+4/5 Autonomous Semiconductor Fab Cleanroom
+
+This is the densest industrial one: GPT-5.6 built a procedural fab cleanroom with AMHS OHT carriers, FOUP lots, wafer robots, lithography, etch, CVD, CMP, metrology, inspection, contamination scenarios, live telemetry, minimap, and manual dispatch.
+
+5/5 Onshore Rig: Casing Run Simulator
+
+GPT-5.6 modeled an industrial procedure, not just a scene: finite-state casing cycle, coordinated crew, catwalk, hoisting, slips, tongs, telemetry, safety scenarios, live pad map, manual equipment controls, and synthesized site behavior.

@@ -1,0 +1,60 @@
+{
+  "name": "asterion-h01",
+  "version": "1.0.0",
+  "description": "Public React Three Fiber demo of a procedural luxury skeleton watch with interactive mechanical controls.",
+  "license": "MIT",
+  "homepage": "https://ckeplinger199.github.io/gpt-5-6-3d-projects/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ckeplinger199/gpt-5-6-3d-projects.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Ckeplinger199/gpt-5-6-3d-projects/issues"
+  },
+  "keywords": [
+    "react",
+    "threejs",
+    "react-three-fiber",
+    "vite",
+    "procedural-3d",
+    "watch",
+    "skeleton-watch",
+    "webgl"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@react-three/drei": "10.7.7",
+    "@react-three/fiber": "9.6.1",
+    "@react-three/postprocessing": "3.0.4",
+    "postprocessing": "6.39.1",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "three": "0.184.0"
+  },
+  "devDependencies": {
+    "@emnapi/core": "^1.11.1",
+    "@emnapi/runtime": "^1.11.1",
+    "@eslint/js": "9.39.2",
+    "@types/node": "^24.13.2",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@types/three": "0.183.1",
+    "@vitejs/plugin-react": "6.0.1",
+    "eslint": "9.39.2",
+    "eslint-plugin-react-hooks": "7.0.1",
+    "eslint-plugin-react-refresh": "0.4.26",
+    "globals": "17.3.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.54.0",
+    "vite": "8.0.16"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  }
+}

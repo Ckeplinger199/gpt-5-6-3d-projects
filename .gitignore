@@ -1,0 +1,33 @@
+.DS_Store
+
+# Dependency installs
+node_modules/
+
+# Generated build outputs
+dist/
+build/
+.vite/
+coverage/
+*.tsbuildinfo
+
+# Local logs and scratch output
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm-cache/
+.chrome-profile/
+.omo/
+.codex-orchestration/
+
+# Duplicate export archives and rendered social videos
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.mp4
+x-demos/*/frames/
+
+# Local browser/QA scratch
+qa-temp/
+tmp/

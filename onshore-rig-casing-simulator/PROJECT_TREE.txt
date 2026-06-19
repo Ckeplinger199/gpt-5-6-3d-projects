@@ -1,0 +1,57 @@
+onshore-rig-casing-simulator/
+├── index.html
+├── package-lock.json
+├── package.json
+├── README.md
+├── VERIFICATION.md
+├── vite.config.js
+├── scripts
+│   └── verify-logic.mjs
+├── verification-screenshots
+│   ├── desktop-overview.png
+│   ├── desktop-power-tongs.png
+│   ├── desktop-rig-floor.png
+│   ├── desktop-wellbore.png
+│   └── mobile-overview.png
+└── src
+    ├── main.js
+    ├── styles.css
+    ├── audio
+    │   └── RigAudio.js
+    ├── core
+    │   ├── App.js
+    │   ├── CrewController.js
+    │   ├── EventLog.js
+    │   ├── RigController.js
+    │   ├── StateMachine.js
+    │   └── Telemetry.js
+    ├── effects
+    │   ├── Dust.js
+    │   ├── SafetyZones.js
+    │   └── WarningLights.js
+    ├── objects
+    │   ├── CasingJoint.js
+    │   ├── Catwalk.js
+    │   ├── HoistingSystem.js
+    │   ├── MudSystem.js
+    │   ├── PipeRack.js
+    │   ├── PowerTongs.js
+    │   ├── RigFloor.js
+    │   ├── RigMast.js
+    │   ├── RigProps.js
+    │   ├── Slips.js
+    │   ├── WellboreCutaway.js
+    │   └── WorkerAvatar.js
+    ├── scene
+    │   ├── createLights.js
+    │   ├── createRigSite.js
+    │   └── createScene.js
+    ├── ui
+    │   ├── HMI.js
+    │   ├── Hotspots.js
+    │   └── Minimap.js
+    └── utils
+        ├── animation.js
+        ├── geometry.js
+        ├── ids.js
+        └── math.js

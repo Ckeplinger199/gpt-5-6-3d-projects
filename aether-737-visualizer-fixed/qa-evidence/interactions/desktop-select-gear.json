@@ -1,0 +1,57 @@
+{
+  "view": "select-gear",
+  "viewport": [
+    1440,
+    900
+  ],
+  "metrics": {
+    "inner": {
+      "width": 1440,
+      "height": 900,
+      "dpr": 1
+    },
+    "canvas": {
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 900
+    },
+    "canvasAttrs": {
+      "width": 1440,
+      "height": 900
+    },
+    "viewport": {
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 900
+    },
+    "dock": {
+      "x": 468.5,
+      "y": 838,
+      "width": 503,
+      "height": 47
+    },
+    "dockStyle": {
+      "opacity": "1",
+      "pointerEvents": "auto",
+      "visibility": "visible"
+    },
+    "panel": {
+      "x": -358,
+      "y": 74,
+      "width": 350,
+      "height": 738
+    },
+    "panelClass": "control-panel ",
+    "selection": "\u00d7\nLANDING GEAR\nMain Landing Gear\n\nPort and starboard assemblies include struts, side braces, wheel pairs, hubs, and retracting bay doors.\n\nTECHNICAL NOTE\nFour main wheels \u00b7 dual bay sequence",
+    "body": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  "errors": [],
+  "warnings": [
+    "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+  ]
+}

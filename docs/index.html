@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GPT-5.6 3D Project Gallery</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #081014;
+        --panel: #101a20;
+        --line: #263942;
+        --text: #eef7f5;
+        --muted: #9eb3b3;
+        --accent: #f3b544;
+        --blue: #65c7e8;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+
+      main {
+        width: min(1180px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 40px 0 56px;
+      }
+
+      header {
+        display: grid;
+        gap: 18px;
+        margin-bottom: 28px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2.2rem, 6vw, 4.8rem);
+        line-height: 0.95;
+        letter-spacing: 0;
+      }
+
+      .lede {
+        max-width: 820px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 1.05rem;
+        line-height: 1.65;
+      }
+
+      .hero {
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        display: block;
+        background: #000;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 18px;
+        margin-top: 22px;
+      }
+
+      article {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      article img {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        display: block;
+        background: #020608;
+      }
+
+      article .copy {
+        padding: 18px;
+      }
+
+      h2 {
+        margin: 0 0 10px;
+        font-size: 1.05rem;
+        letter-spacing: 0;
+      }
+
+      p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      a {
+        color: var(--blue);
+        text-decoration: none;
+      }
+
+      .tag {
+        display: inline-block;
+        margin-top: 14px;
+        color: var(--accent);
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>GPT-5.6 3D Project Gallery</h1>
+        <p class="lede">A public gallery of Cameron's procedural WebGL projects: AI-machine worlds, aircraft systems, automated fabs, megaports, robot cells, rig operations, and the Asterion H-01 skeleton watch.</p>
+        <img class="hero" src="images/gpt-5-6-3d-projects-contact-sheet.jpg" alt="Contact sheet of GPT-5.6 3D projects" />
+      </header>
+
+      <section class="grid" aria-label="Projects">
+        <article>
+          <img src="images/gpt-5-6-latent-engine.jpg" alt="GPT-5.6 Latent Engine" />
+          <div class="copy">
+            <h2>GPT-5.6 Latent Engine</h2>
+            <p>Procedural frontier-AI machine world with modes, telemetry, diagnostics, hotspots, minimap, and manual interventions.</p>
+            <span class="tag">Three.js</span>
+          </div>
+        </article>
+        <article>
+          <img src="images/aether-737-visualizer.jpg" alt="AETHER 738 Systems Visualizer" />
+          <div class="copy">
+            <h2>AETHER 738 Systems Visualizer</h2>
+            <p>React Three Fiber aircraft systems demo with airframe, interiors, engines, landing gear, cutaway, and exploded inspections.</p>
+            <span class="tag">React Three Fiber</span>
+          </div>
+        </article>
+        <article>
+          <img src="images/autonomous-semiconductor-fab-cleanroom.jpg" alt="Autonomous Semiconductor Fab Cleanroom" />
+          <div class="copy">
+            <h2>Autonomous Semiconductor Fab</h2>
+            <p>Cleanroom digital twin with AMHS carriers, wafer robots, process tools, contamination scenarios, and production telemetry.</p>
+            <span class="tag">Three.js</span>
+          </div>
+        </article>
+        <article>
+          <img src="images/autonomous-megaport-terminal.jpg" alt="Autonomous Megaport Terminal" />
+          <div class="copy">
+            <h2>Autonomous Megaport Terminal</h2>
+            <p>Container terminal simulation with routed AGVs, yard and quay cranes, vessel loading, service queues, and operations HMI.</p>
+            <span class="tag">Three.js</span>
+          </div>
+        </article>
+        <article>
+          <img src="images/autonomous-car-factory-robot-cell.png" alt="Autonomous Car Factory Robot Cell" />
+          <div class="copy">
+            <h2>Autonomous Car Factory Robot Cell</h2>
+            <p>Industrial robot-cell simulator with a six-axis robot, conveyor, clamps, weld/inspection tasks, interlocks, and live HMI.</p>
+            <span class="tag">Three.js</span>
+          </div>
+        </article>
+        <article>
+          <img src="images/onshore-rig-casing-simulator.jpg" alt="Onshore Rig Casing Run Simulator" />
+          <div class="copy">
+            <h2>Onshore Rig Casing Simulator</h2>
+            <p>Rig-floor operation visualization with hoisting, catwalk, slips, power tongs, crew choreography, safety faults, and telemetry.</p>
+            <span class="tag">Three.js</span>
+          </div>
+        </article>
+        <article>
+          <img src="images/asterion-h01-watch.jpg" alt="Asterion H-01 luxury skeleton watch" />
+          <div class="copy">
+            <h2>Asterion H-01 Skeleton Watch</h2>
+            <p>Procedural luxury watch with openworked calibre, crown and chronograph controls, complications, exploded layers, and inspection UI.</p>
+            <span class="tag">React Three Fiber</span>
+          </div>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

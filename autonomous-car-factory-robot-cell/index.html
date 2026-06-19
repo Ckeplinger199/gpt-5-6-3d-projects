@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+    <meta name="theme-color" content="#0a1014" />
+    <meta name="description" content="Interactive autonomous automotive robot-cell simulation." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Autonomous Car Factory Robot Cell</title>
+  </head>
+  <body>
+    <div id="app" aria-label="Autonomous Car Factory Robot Cell"></div>
+    <div id="boot-screen" class="boot-screen">
+      <div class="boot-mark"><span></span><span></span><span></span></div>
+      <div class="boot-title">ROBOT CELL / INITIALIZING</div>
+      <div class="boot-track"><i></i></div>
+    </div>
+    <div id="webgl-fallback" class="webgl-fallback" hidden>
+      <div>
+        <strong>3D renderer unavailable</strong>
+        <p>This simulation needs WebGL 2. Enable hardware acceleration or open it in a modern desktop browser.</p>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

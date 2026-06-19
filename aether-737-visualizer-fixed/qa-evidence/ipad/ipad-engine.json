@@ -1,0 +1,57 @@
+{
+  "view": "engine",
+  "viewport": [
+    834,
+    1194
+  ],
+  "metrics": {
+    "inner": {
+      "width": 834,
+      "height": 1194,
+      "dpr": 1
+    },
+    "canvas": {
+      "x": 0,
+      "y": 0,
+      "width": 834,
+      "height": 1194
+    },
+    "canvasAttrs": {
+      "width": 834,
+      "height": 1194
+    },
+    "viewport": {
+      "x": 0,
+      "y": 0,
+      "width": 834,
+      "height": 1194
+    },
+    "dock": {
+      "x": 188,
+      "y": 1140,
+      "width": 458,
+      "height": 46
+    },
+    "dockStyle": {
+      "opacity": "1",
+      "pointerEvents": "auto",
+      "visibility": "visible"
+    },
+    "panel": {
+      "x": 0,
+      "y": 1214,
+      "width": 834,
+      "height": 690
+    },
+    "panelClass": "control-panel ",
+    "selection": null,
+    "body": {
+      "width": 834,
+      "height": 1194
+    }
+  },
+  "errors": [],
+  "warnings": [
+    "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+  ]
+}
