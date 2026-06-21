@@ -88,12 +88,6 @@ function StrapSection({ y, length, color, direction, bumpMap }: StrapSectionProp
         <meshStandardMaterial color={color} roughness={0.76} metalness={0.01} bumpMap={bumpMap} bumpScale={0.025} />
       </RoundedBox>
 
-      {[-1.68, 1.68].map((x) => (
-        <RoundedBox key={`edge-${x}`} args={[0.08, length - 0.24, 0.09]} radius={0.04} position={[x, 0, 0.285]}>
-          <meshStandardMaterial color="#050505" roughness={0.72} metalness={0.02} />
-        </RoundedBox>
-      ))}
-
       {[-1.42, 1.42].flatMap((x) =>
         stitchPositions.map((localY, index) => (
           <RoundedBox
@@ -159,26 +153,7 @@ export function Strap({ color, finish }: StrapProps) {
           <cylinderGeometry args={[0.09, 0.09, 3.3, 24]} />
           <meshStandardMaterial color={palette.polished} metalness={1} roughness={0.2} />
         </mesh>
-        <RoundedBox args={[0.18, 1.72, 0.09]} radius={0.045} position={[0, -0.12, 0.32]} castShadow>
-          <meshPhysicalMaterial color={palette.accentLight} metalness={1} roughness={0.14} clearcoat={1} />
-        </RoundedBox>
       </group>
-
-      {[6.1, -5.72].map((y, index) => (
-        <group key={y} position={[0, y, -0.38]}>
-          <RoundedBox args={[3.74, 0.26, 0.34]} radius={0.08} position-y={0.34} castShadow>
-            <meshPhysicalMaterial color={palette.caseSecondary} metalness={1} roughness={0.24} clearcoat={0.7} />
-          </RoundedBox>
-          <RoundedBox args={[3.74, 0.26, 0.34]} radius={0.08} position-y={-0.34} castShadow>
-            <meshPhysicalMaterial color={palette.caseSecondary} metalness={1} roughness={0.24} clearcoat={0.7} />
-          </RoundedBox>
-          {index === 0 && (
-            <RoundedBox args={[0.22, 0.78, 0.22]} radius={0.055} position-x={1.72} castShadow>
-              <meshPhysicalMaterial color={palette.case} metalness={1} roughness={0.2} clearcoat={1} />
-            </RoundedBox>
-          )}
-        </group>
-      ))}
     </group>
   )
 }

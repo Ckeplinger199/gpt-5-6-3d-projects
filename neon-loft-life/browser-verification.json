@@ -1,0 +1,30 @@
+{
+  "verifiedAt": "2026-06-21",
+  "bundle": "production dist",
+  "desktop": {
+    "viewport": "1200x800",
+    "mounted": true,
+    "initialResidents": 3,
+    "sceneCanvases": 1,
+    "creatorOpened": true,
+    "live3DPreviewRendered": true,
+    "createdResident": "Orion Vale",
+    "householdAfterCreate": 4,
+    "editModePreservedProgress": true,
+    "navigationPathSettingToggled": true
+  },
+  "mobileLayout": {
+    "viewport": "430x900",
+    "modalWidth": 430,
+    "documentWidth": 430,
+    "horizontalOverflow": false,
+    "controlsRemainVisible": true
+  },
+  "console": {
+    "runtimeErrors": 0,
+    "dependencyWarnings": [
+      "THREE.Clock deprecation warning",
+      "THREE.WebGLShadowMap PCFSoftShadowMap deprecation warning in one software-rendered mobile run"
+    ]
+  }
+}

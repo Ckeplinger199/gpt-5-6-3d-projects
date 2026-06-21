@@ -1,3 +1,4 @@
+import { AdaptiveDpr } from '@react-three/drei'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { Bloom, EffectComposer, SMAA, Vignette } from '@react-three/postprocessing'
 import { Suspense, useRef } from 'react'
@@ -43,8 +44,8 @@ export function WatchScene({
   return (
     <Canvas
       className="watch-canvas"
-      shadows="percentage"
-      dpr={[1.25, 2.35]}
+      shadows={{ enabled: true, type: THREE.PCFShadowMap }}
+      dpr={[1, 1.7]}
       camera={{ position: [10.5, -9, 18.5], fov: 37, near: 0.1, far: 100 }}
       gl={{
         antialias: true,
@@ -57,7 +58,8 @@ export function WatchScene({
         gl.toneMappingExposure = 1.12
         gl.outputColorSpace = THREE.SRGBColorSpace
         gl.setClearColor('#07090c', 1)
-        gl.transmissionResolutionScale = touchMode ? 0.9 : 1
+        gl.transmissionResolutionScale = touchMode ? 0.68 : 0.85
+        window.setTimeout(onReady, 180)
       }}
       onPointerMissed={() => onPartHover(null)}
     >
@@ -81,6 +83,7 @@ export function WatchScene({
           onInteractionStart={() => onPartHover(null)}
         />
         <SceneReady onReady={onReady} />
+        <AdaptiveDpr pixelated />
         <EffectComposer multisampling={0} enableNormalPass={false}>
           <Bloom mipmapBlur intensity={0.7} luminanceThreshold={1.05} luminanceSmoothing={0.24} />
           <Vignette eskil={false} offset={0.18} darkness={0.72} />

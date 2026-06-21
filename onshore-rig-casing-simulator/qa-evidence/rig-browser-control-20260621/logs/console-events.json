@@ -1,0 +1,29 @@
+[
+  {
+    "type": "debug",
+    "text": "[vite] connecting..."
+  },
+  {
+    "type": "debug",
+    "text": "[vite] connected."
+  },
+  {
+    "type": "error",
+    "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+    "type": "debug",
+    "text": "[vite] connecting...",
+    "source": "scenario-pass"
+  },
+  {
+    "type": "debug",
+    "text": "[vite] connected.",
+    "source": "scenario-pass"
+  },
+  {
+    "type": "error",
+    "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "source": "scenario-pass"
+  }
+]

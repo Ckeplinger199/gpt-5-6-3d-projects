@@ -31,3 +31,5 @@ x-demos/*/frames/
 # Local browser/QA scratch
 qa-temp/
 tmp/
+.second-pass-work/
+_second-pass-backups/

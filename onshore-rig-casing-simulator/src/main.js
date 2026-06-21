@@ -3,8 +3,14 @@ import { App } from './core/App.js';
 
 const root = document.querySelector('#app');
 
+function isExpectedWebGLFailure(error) {
+  const message = String(error?.message || error || '');
+  return /webgl|webglrenderer|context/i.test(message);
+}
+
 function showFallback(error) {
-  console.error(error);
+  const log = isExpectedWebGLFailure(error) ? console.warn : console.error;
+  log(error);
   root.innerHTML = `
     <main class="webgl-fallback">
       <div>

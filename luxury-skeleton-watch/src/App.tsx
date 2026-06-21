@@ -12,46 +12,38 @@ const initialSettings: WatchSettings = {
   paused: false,
   finish: 'steel',
   strapColor: 'obsidian',
+  crownMode: 'wind',
   mechanicsSpeed: 1,
   timeOffsetMinutes: 0,
   powerReserve: 78,
-  crownMode: 'wind',
   chronographRunning: false,
   chronographResetKey: 0,
   cameraResetKey: 0,
   windPulse: 0,
 }
 
-const inspectionTargets: HoverInfo[] = [
-  {
-    id: 'keyless-works',
-    label: 'Crown keyless works',
-    detail: 'Stem, sliding pinion, castle wheel, yoke, and setting lever switch between winding and hand-setting.',
-    x: 0,
-    y: 0,
-  },
-  {
-    id: 'barrel-assembly',
-    label: 'Open mainspring barrel',
-    detail: 'Ratchet teeth, click spring, coiled mainspring, and arbor jewel show where stored torque enters the train.',
-    x: 0,
-    y: 0,
-  },
-  {
-    id: 'chronograph-works',
-    label: 'Column wheel chronograph works',
-    detail: 'Column wheel, coupling clutch, brake lever, and drive wheel show how the pusher engages the register.',
-    x: 0,
-    y: 0,
-  },
-  {
-    id: 'tourbillon',
+const inspectionDetails: Record<string, Pick<HoverInfo, 'label' | 'detail'>> = {
+  tourbillon: {
     label: 'Flying tourbillon cage',
-    detail: 'Balance, hairspring, pallet fork, escape wheel, banking pins, and cage bridge regulate the watch at 6 o’clock.',
-    x: 0,
-    y: 0,
+    detail: 'Rotating cage, oscillating balance, hairspring, pallet fork, and 15-tooth escape wheel',
   },
-]
+  'gear-train': {
+    label: 'Going train',
+    detail: 'Meshed barrel, center, third, fourth, and escape wheels show the visible power path',
+  },
+  rotor: {
+    label: 'Peripheral winding rotor',
+    detail: 'A weighted 240-degree rotor winds the mainspring beneath the skeletonized bridges',
+  },
+  'date-wheel': {
+    label: '31-day date wheel',
+    detail: 'A complete rotating calendar ring sits below the polished date aperture',
+  },
+  chronograph: {
+    label: '30-second chronograph',
+    detail: 'Column-wheel-style register controlled by the case pushers and front-panel controls',
+  },
+}
 
 function hasCoarsePointer() {
   return window.matchMedia?.('(pointer: coarse)').matches || navigator.maxTouchPoints > 0
@@ -114,26 +106,18 @@ export default function App() {
     setSettings((current) => ({ ...current, [key]: value }))
   }, [])
 
-  const wind = useCallback(() => {
+  const operateCrown = useCallback(() => {
     setSettings((current) => ({
       ...current,
       powerReserve: current.crownMode === 'wind' ? Math.min(100, current.powerReserve + 9) : current.powerReserve,
-      timeOffsetMinutes: current.timeOffsetMinutes >= 720 ? -720 : current.timeOffsetMinutes + 15,
+      timeOffsetMinutes:
+        current.crownMode === 'set-time'
+          ? current.timeOffsetMinutes >= 720
+            ? -720
+            : current.timeOffsetMinutes + 15
+          : current.timeOffsetMinutes,
       windPulse: current.windPulse + 1,
     }))
-  }, [])
-
-  const inspectPart = useCallback((id: string) => {
-    const target = inspectionTargets.find((item) => item.id === id)
-    if (!target) {
-      setHoverInfo(null)
-      return
-    }
-    setHoverInfo({
-      ...target,
-      x: window.innerWidth > 760 ? window.innerWidth * 0.44 : window.innerWidth * 0.5,
-      y: window.innerHeight > 760 ? window.innerHeight * 0.34 : window.innerHeight * 0.28,
-    })
   }, [])
 
   const toggleChronograph = useCallback(() => {
@@ -146,6 +130,17 @@ export default function App() {
       chronographRunning: false,
       chronographResetKey: current.chronographResetKey + 1,
     }))
+  }, [])
+
+  const inspectPart = useCallback((id: string) => {
+    const target = inspectionDetails[id]
+    if (!target) return
+    setHoverInfo({
+      id,
+      ...target,
+      x: window.innerWidth > 760 ? window.innerWidth * 0.52 : window.innerWidth * 0.5,
+      y: window.innerWidth > 760 ? window.innerHeight * 0.48 : window.innerHeight * 0.38,
+    })
   }, [])
 
   const interactionCopy = useMemo(
@@ -166,7 +161,7 @@ export default function App() {
             controlsOpen={controlsOpen}
             touchMode={touchMode}
             onPartHover={setHoverInfo}
-            onWind={wind}
+            onWind={operateCrown}
             onToggleChronograph={toggleChronograph}
             onResetChronograph={resetChronograph}
             onReady={() => setSceneReady(true)}
@@ -198,7 +193,7 @@ export default function App() {
         onCrownModeChange={(crownMode: CrownMode) => update('crownMode', crownMode)}
         onSpeedChange={(mechanicsSpeed) => update('mechanicsSpeed', mechanicsSpeed)}
         onTimeOffsetChange={(timeOffsetMinutes) => update('timeOffsetMinutes', timeOffsetMinutes)}
-        onWind={wind}
+        onWind={operateCrown}
         onToggleChronograph={toggleChronograph}
         onResetChronograph={resetChronograph}
         onInspectPart={inspectPart}

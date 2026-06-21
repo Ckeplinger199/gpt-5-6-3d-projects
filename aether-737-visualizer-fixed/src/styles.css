@@ -28,10 +28,12 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 .aircraft-canvas, .aircraft-canvas > div, .aircraft-canvas canvas { position: absolute !important; inset: 0; width: 100% !important; height: 100% !important; min-width: 100% !important; min-height: 100% !important; display: block !important; }
 .aircraft-canvas { overflow: hidden; touch-action: none; }
 .aircraft-canvas canvas { touch-action: none; }
-.webgl-fallback, .scene-error { position: absolute; inset: 0; z-index: 100; display: grid; place-content: center; gap: 12px; padding: 32px; text-align: center; background: radial-gradient(circle at center, #142a34, #050a0e 72%); }
-.scene-error span { color: var(--danger); font-size: 11px; letter-spacing: .2em; }
-.scene-error h1 { margin: 0; font-size: clamp(22px, 4vw, 38px); }
-.scene-error p { max-width: 640px; margin: 0 auto; color: var(--text-muted); }
+.webgl-fallback, .scene-error { inset: 0; z-index: 100; display: grid; place-content: center; gap: 12px; padding: 32px; text-align: center; background: radial-gradient(circle at center, #142a34, #050a0e 72%); }
+.webgl-fallback { position: fixed; top: 0; right: 0; bottom: 0; left: 0; width: 100vw !important; height: 100dvh !important; min-width: 100vw !important; min-height: 100dvh !important; display: grid !important; }
+.scene-error { position: absolute; }
+.webgl-fallback span, .scene-error span { color: var(--danger); font-size: 11px; letter-spacing: .2em; }
+.webgl-fallback h1, .scene-error h1 { margin: 0; font-size: clamp(22px, 4vw, 38px); }
+.webgl-fallback p, .scene-error p { max-width: 640px; margin: 0 auto; color: var(--text-muted); }
 .scene-error button { justify-self: center; padding: 10px 16px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--cyan-soft); cursor: pointer; }
 
 .brand-lockup { position: absolute; z-index: 12; left: 22px; top: 18px; display: flex; align-items: center; gap: 11px; pointer-events: none; text-shadow: 0 2px 12px rgba(0,0,0,.55); }

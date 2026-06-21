@@ -1,0 +1,149 @@
+@media (pointer: coarse) and (max-width: 1366px) {
+  .control-panel {
+    top: auto;
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: max(12px, env(safe-area-inset-left));
+    width: auto;
+    max-height: min(58dvh, 560px);
+    border-radius: 18px;
+  }
+
+  .control-panel.is-closed {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: auto;
+    width: 194px;
+    max-height: 68px;
+  }
+
+  .panel-header {
+    min-height: 66px;
+    padding: 12px 14px;
+  }
+
+  .panel-body {
+    max-height: calc(min(58dvh, 560px) - 66px);
+    padding: 10px 13px 17px;
+    scrollbar-width: auto;
+    scrollbar-color: rgba(212, 170, 100, 0.42) rgba(255, 255, 255, 0.04);
+  }
+
+  .panel-quick {
+    position: sticky;
+    z-index: 3;
+    top: -10px;
+    margin: -10px -13px 0;
+    padding: 10px 13px 0;
+    background: linear-gradient(to bottom, rgba(12, 14, 17, 0.99) 78%, rgba(12, 14, 17, 0));
+    backdrop-filter: blur(18px);
+  }
+
+  .interaction-hint {
+    top: calc(18px + env(safe-area-inset-top));
+    right: max(16px, env(safe-area-inset-right));
+    bottom: auto;
+    left: auto;
+    display: grid;
+    gap: 3px;
+    transform: none;
+    text-align: right;
+  }
+
+  .interaction-hint i {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .control-panel {
+    top: auto;
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    left: 10px;
+    width: auto;
+    max-height: min(70dvh, 650px);
+    border-radius: 15px;
+  }
+
+  .control-panel.is-closed {
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    left: auto;
+    width: 190px;
+    max-height: 66px;
+  }
+
+  .panel-header {
+    min-height: 64px;
+    gap: 10px;
+    padding: 11px 12px;
+  }
+
+  .panel-header h1 {
+    font-size: 20px;
+  }
+
+  .panel-toggle {
+    padding: 7px 10px;
+  }
+
+  .panel-body {
+    max-height: calc(min(70dvh, 650px) - 64px);
+    padding: 10px 12px 17px;
+  }
+
+  .panel-quick {
+    top: -10px;
+    margin-inline: -12px;
+    padding-inline: 12px;
+  }
+
+  .time-readout > span {
+    font-size: 22px;
+  }
+
+  .spec-plaque {
+    top: calc(14px + env(safe-area-inset-top));
+    left: max(15px, env(safe-area-inset-left));
+  }
+
+  .spec-plaque > span {
+    width: 43px;
+    height: 43px;
+  }
+
+  .knot-badge svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .hover-label {
+    width: min(248px, calc(100vw - 24px));
+  }
+}
+
+@media (max-width: 420px) {
+  .spec-plaque div {
+    display: none;
+  }
+
+  .primary-actions button {
+    padding-inline: 5px;
+  }
+
+  .interaction-hint span:last-child {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

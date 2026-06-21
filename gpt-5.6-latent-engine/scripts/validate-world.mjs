@@ -40,40 +40,107 @@ const { StateMachine } = await import('../src/core/StateMachine.js');
 const rootDir = path.resolve(import.meta.dirname, '..');
 const readProjectFile = (relativePath) => fs.readFileSync(path.join(rootDir, relativePath), 'utf8');
 
-const packageJson = JSON.parse(readProjectFile('package.json'));
-if (packageJson.scripts?.['sync:trump-gpt'] !== 'node scripts/sync-trump-gpt-live-status.mjs') {
-  throw new Error('Validation failed: package.json must define sync:trump-gpt.');
+const requiredFiles = [
+  'src/core/App.js',
+  'src/ui/HMI.js',
+  'src/scene/createLatentWorld.js',
+  'src/core/StateMachine.js',
+  'src/core/ModeController.js',
+];
+
+for (const relativePath of requiredFiles) {
+  if (!fs.existsSync(path.join(rootDir, relativePath))) {
+    throw new Error(`Validation failed: required source file is missing: ${relativePath}.`);
+  }
 }
 
-if (!fs.existsSync(path.join(rootDir, 'scripts/sync-trump-gpt-live-status.mjs'))) {
-  throw new Error('Validation failed: Trump GPT sync script is missing.');
+const packageJson = JSON.parse(readProjectFile('package.json'));
+const requiredScripts = {
+  validate: 'node scripts/validate-world.mjs',
+  build: 'vite build',
+};
+
+for (const [name, expected] of Object.entries(requiredScripts)) {
+  if (packageJson.scripts?.[name] !== expected) {
+    throw new Error(`Validation failed: package.json must define ${name}: ${expected}.`);
+  }
 }
 
 const appSource = readProjectFile('src/core/App.js');
-const panelSourcePath = path.join(rootDir, 'src/ui/TrumpGptPanel.js');
-const panelSource = fs.existsSync(panelSourcePath) ? fs.readFileSync(panelSourcePath, 'utf8') : '';
-if (!`${appSource}\n${panelSource}`.includes('data-ui="trump-gpt-panel"')) {
-  throw new Error('Validation failed: Trump GPT HUD panel marker is missing.');
+const hmiSource = readProjectFile('src/ui/HMI.js');
+const requiredHudMarkers = [
+  'data-ui="state-chip"',
+  'data-ui="state-text"',
+  'data-ui="mode-chip"',
+  'data-ui="system-map"',
+  'data-ui="event-log"',
+  'data-ui="hotspot-layer"',
+  'data-ui="estop-overlay"',
+  'data-mobile-panel="scene"',
+  'data-mobile-panel="controls"',
+  'data-mobile-panel="telemetry"',
+];
+
+for (const marker of requiredHudMarkers) {
+  if (!hmiSource.includes(marker)) {
+    throw new Error(`Validation failed: HUD marker is missing: ${marker}.`);
+  }
 }
 
-const snapshotPath = path.join(rootDir, 'public/trump-gpt-live-status.json');
-if (fs.existsSync(snapshotPath)) {
-  const snapshot = JSON.parse(fs.readFileSync(snapshotPath, 'utf8'));
-  const forbiddenTextKeys = /\b(prompt|completion|response|generated|sample|text|content|message|persona|output)\b/i;
-  const scanSnapshot = (value, location = 'snapshot') => {
-    if (Array.isArray(value)) {
-      value.forEach((entry, index) => scanSnapshot(entry, `${location}[${index}]`));
-      return;
+if (!appSource.includes('createLatentWorld') || !appSource.includes('new HMI')) {
+  throw new Error('Validation failed: App must wire the latent world into the HMI.');
+}
+
+const legacyTrumpGptSyncPath = path.join(rootDir, 'scripts/sync-trump-gpt-live-status.mjs');
+const legacyTrumpGptSnapshotPath = path.join(rootDir, 'public/trump-gpt-live-status.json');
+const hasLegacyTrumpGptSurface =
+  Boolean(packageJson.scripts?.['sync:trump-gpt']) ||
+  fs.existsSync(legacyTrumpGptSyncPath) ||
+  fs.existsSync(legacyTrumpGptSnapshotPath) ||
+  `${appSource}\n${hmiSource}`.includes('data-ui="trump-gpt-panel"');
+
+if (hasLegacyTrumpGptSurface) {
+  if (packageJson.scripts?.['sync:trump-gpt'] !== 'node scripts/sync-trump-gpt-live-status.mjs') {
+    throw new Error('Validation failed: partial Trump GPT sync surface must define sync:trump-gpt.');
+  }
+  if (!fs.existsSync(legacyTrumpGptSyncPath)) {
+    throw new Error('Validation failed: partial Trump GPT sync surface is missing its sync script.');
+  }
+  if (!`${appSource}\n${hmiSource}`.includes('data-ui="trump-gpt-panel"')) {
+    throw new Error('Validation failed: partial Trump GPT sync surface is missing its HUD panel marker.');
+  }
+}
+
+const forbiddenTextKeys = /\b(prompt|completion|response|generated|sample|text|content|message|persona|output)\b/i;
+const scanPublicJson = (value, location = 'snapshot') => {
+  if (Array.isArray(value)) {
+    value.forEach((entry, index) => scanPublicJson(entry, `${location}[${index}]`));
+    return;
+  }
+  if (!value || typeof value !== 'object') return;
+  for (const [key, entry] of Object.entries(value)) {
+    if (forbiddenTextKeys.test(key) && typeof entry === 'string' && entry.length > 80) {
+      throw new Error(`Validation failed: public JSON contains bulk text-like field at ${location}.${key}.`);
     }
-    if (!value || typeof value !== 'object') return;
-    for (const [key, entry] of Object.entries(value)) {
-      if (forbiddenTextKeys.test(key) && typeof entry === 'string' && entry.length > 80) {
-        throw new Error(`Validation failed: snapshot contains bulk text-like field at ${location}.${key}.`);
+    scanPublicJson(entry, `${location}.${key}`);
+  }
+};
+
+const publicDir = path.join(rootDir, 'public');
+if (fs.existsSync(publicDir)) {
+  const scanPublicDirectory = (directory) => {
+    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+      const fullPath = path.join(directory, entry.name);
+      if (entry.isDirectory()) {
+        scanPublicDirectory(fullPath);
+        continue;
       }
-      scanSnapshot(entry, `${location}.${key}`);
+      if (!entry.isFile() || !entry.name.endsWith('.json')) continue;
+      const publicRelativePath = path.relative(publicDir, fullPath);
+      scanPublicJson(JSON.parse(fs.readFileSync(fullPath, 'utf8')), `public/${publicRelativePath}`);
     }
   };
-  scanSnapshot(snapshot);
+  scanPublicDirectory(publicDir);
 }
 
 const stateMachine = new StateMachine();

@@ -1,0 +1,2025 @@
+{
+  "url": "http://localhost:5197/",
+  "startedAt": "2026-06-21T02:40:02.019Z",
+  "steps": [
+    {
+      "action": "initial load desktop",
+      "state": {
+        "label": "initial",
+        "currentState": "RIG READY",
+        "speedLabel": "1.0x",
+        "activeCamera": "Overview",
+        "emergencyStopStatus": "CLEAR",
+        "jointCount": "0",
+        "depthLabel": "0.0 ft",
+        "progressLabel": "0%",
+        "logHead": "21:40:02 |  | Rig initialized. Procedural equipment checks complete.",
+        "start": {
+          "text": "START",
+          "disabled": false,
+          "ariaPressed": null,
+          "title": "Start casing operation."
+        },
+        "pause": {
+          "text": "PAUSE",
+          "disabled": true,
+          "ariaPressed": null,
+          "title": "Pause is available while an operation is running."
+        },
+        "reset": {
+          "text": "RESET",
+          "disabled": false,
+          "ariaPressed": null,
+          "title": ""
+        },
+        "estop": {
+          "text": "E-STOP",
+          "disabled": false,
+          "ariaPressed": null,
+          "title": ""
+        },
+        "mode": {
+          "text": "AUTO",
+          "disabled": false,
+          "ariaPressed": "false",
+          "title": ""
+        },
+        "scenarioValue": "normal",
+        "speedValue": "1",
+        "manualBadge": "AUTO LOCK",
+        "manual": [
+          {
+            "command": "select",
+            "text": "Select joint",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "stage",
+            "text": "Stage joint",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "block-up",
+            "text": "Block up",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "block-down",
+            "text": "Block down",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "slips",
+            "text": "Open slips",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "elevator",
+            "text": "Latch elevators",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "tong-swing",
+            "text": "Swing tongs in",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "tong-clamp",
+            "text": "Clamp tongs",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "makeup",
+            "text": "Apply rotation",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "circulation",
+            "text": "Start circulation",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "safe",
+            "text": "Route crew safe",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          }
+        ],
+        "panels": [
+          {
+            "panel": "ops",
+            "active": false,
+            "expanded": "false"
+          },
+          {
+            "panel": "scene",
+            "active": true,
+            "expanded": "true"
+          },
+          {
+            "panel": "data",
+            "active": false,
+            "expanded": "false"
+          }
+        ],
+        "canvas": {
+          "width": 1440,
+          "height": 900,
+          "clientWidth": 1440,
+          "clientHeight": 900,
+          "webgl": true
+        },
+        "bodyOverflowX": 0
+      },
+      "screenshot": "/Users/cameron/Documents/3D Project/onshore-rig-casing-simulator/qa-evidence/rig-browser-control-20260621/screenshots/01-initial-desktop.png"
+    },
+    {
+      "action": "click START and let state progress",
+      "state": {
+        "label": "after-start",
+        "currentState": "STAGE CASING",
+        "speedLabel": "1.0x",
+        "activeCamera": "Overview",
+        "emergencyStopStatus": "CLEAR",
+        "jointCount": "0",
+        "depthLabel": "0.0 ft",
+        "progressLabel": "0%",
+        "logHead": "21:40:04 |  | Automatic casing operation started. |  | 21:40:04 | ",
+        "start": {
+          "text": "START",
+          "disabled": true,
+          "ariaPressed": null,
+          "title": "Operation is already active."
+        },
+        "pause": {
+          "text": "PAUSE",
+          "disabled": false,
+          "ariaPressed": null,
+          "title": "Pause operation."
+        },
+        "reset": {
+          "text": "RESET",
+          "disabled": false,
+          "ariaPressed": null,
+          "title": ""
+        },
+        "estop": {
+          "text": "E-STOP",
+          "disabled": false,
+          "ariaPressed": null,
+          "title": ""
+        },
+        "mode": {
+          "text": "AUTO",
+          "disabled": false,
+          "ariaPressed": "false",
+          "title": ""
+        },
+        "scenarioValue": "normal",
+        "speedValue": "1",
+        "manualBadge": "AUTO LOCK",
+        "manual": [
+          {
+            "command": "select",
+            "text": "Select joint",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "stage",
+            "text": "Stage joint",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "block-up",
+            "text": "Block up",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "block-down",
+            "text": "Block down",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "slips",
+            "text": "Open slips",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "elevator",
+            "text": "Latch elevators",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "tong-swing",
+            "text": "Swing tongs in",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "tong-clamp",
+            "text": "Clamp tongs",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "makeup",
+            "text": "Apply rotation",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "circulation",
+            "text": "Start circulation",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "safe",
+            "text": "Route crew safe",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          }
+        ],
+        "panels": [
+          {
+            "panel": "ops",
+            "active": false,
+            "expanded": "false"
+          },
+          {
+            "panel": "scene",
+            "active": true,
+            "expanded": "true"
+          },
+          {
+            "panel": "data",
+            "active": false,
+            "expanded": "false"
+          }
+        ],
+        "canvas": {
+          "width": 1440,
+          "height": 900,
+          "clientWidth": 1440,
+          "clientHeight": 900,
+          "webgl": true
+        },
+        "bodyOverflowX": 0
+      },
+      "screenshot": "/Users/cameron/Documents/3D Project/onshore-rig-casing-simulator/qa-evidence/rig-browser-control-20260621/screenshots/02-after-start.png"
+    },
+    {
+      "action": "set speed slider to 3.5x",
+      "state": {
+        "label": "speed-3.5",
+        "currentState": "PICKUP JOINT",
+        "speedLabel": "3.5x",
+        "activeCamera": "Overview",
+        "emergencyStopStatus": "CLEAR",
+        "jointCount": "0",
+        "depthLabel": "0.0 ft",
+        "progressLabel": "0%",
+        "logHead": "21:40:08 |  | Joint CSG-001 staged on catwalk. |  | 21:40:07 | ",
+        "start": {
+          "text": "START",
+          "disabled": true,
+          "ariaPressed": null,
+          "title": "Operation is already active."
+        },
+        "pause": {
+          "text": "PAUSE",
+          "disabled": false,
+          "ariaPressed": null,
+          "title": "Pause operation."
+        },
+        "reset": {
+          "text": "RESET",
+          "disabled": false,
+          "ariaPressed": null,
+          "title": ""
+        },
+        "estop": {
+          "text": "E-STOP",
+          "disabled": false,
+          "ariaPressed": null,
+          "title": ""
+        },
+        "mode": {
+          "text": "AUTO",
+          "disabled": false,
+          "ariaPressed": "false",
+          "title": ""
+        },
+        "scenarioValue": "normal",
+        "speedValue": "3.5",
+        "manualBadge": "AUTO LOCK",
+        "manual": [
+          {
+            "command": "select",
+            "text": "Select joint",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "stage",
+            "text": "Stage joint",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "block-up",
+            "text": "Block up",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "block-down",
+            "text": "Block down",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "slips",
+            "text": "Open slips",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "elevator",
+            "text": "Latch elevators",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "tong-swing",
+            "text": "Swing tongs in",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "tong-clamp",
+            "text": "Clamp tongs",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "makeup",
+            "text": "Apply rotation",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "circulation",
+            "text": "Start circulation",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "safe",
+            "text": "Route crew safe",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          }
+        ],
+        "panels": [
+          {
+            "panel": "ops",
+            "active": false,
+            "expanded": "false"
+          },
+          {
+            "panel": "scene",
+            "active": true,
+            "expanded": "true"
+          },
+          {
+            "panel": "data",
+            "active": false,
+            "expanded": "false"
+          }
+        ],
+        "canvas": {
+          "width": 1440,
+          "height": 900,
+          "clientWidth": 1440,
+          "clientHeight": 900,
+          "webgl": true
+        },
+        "bodyOverflowX": 0
+      },
+      "screenshot": "/Users/cameron/Documents/3D Project/onshore-rig-casing-simulator/qa-evidence/rig-browser-control-20260621/screenshots/03-speed-3-5.png"
+    },
+    {
+      "action": "select Power Tongs camera preset",
+      "state": {
+        "label": "camera-power-tongs",
+        "currentState": "STAB CONNECTION",
+        "speedLabel": "3.5x",
+        "activeCamera": "Power Tongs",
+        "emergencyStopStatus": "CLEAR",
+        "jointCount": "0",
+        "depthLabel": "0.0 ft",
+        "progressLabel": "0%",
+        "logHead": "21:40:10 |  | Roughnecks in guide positions; connection alignment active. |  | 21:40:10 | ",
+        "start": {
+          "text": "START",
+          "disabled": true,
+          "ariaPressed": null,
+          "title": "Operation is already active."
+        },
+        "pause": {
+          "text": "PAUSE",
+          "disabled": false,
+          "ariaPressed": null,
+          "title": "Pause operation."
+        },
+        "reset": {
+          "text": "RESET",
+          "disabled": false,
+          "ariaPressed": null,
+          "title": ""
+        },
+        "estop": {
+          "text": "E-STOP",
+          "disabled": false,
+          "ariaPressed": null,
+          "title": ""
+        },
+        "mode": {
+          "text": "AUTO",
+          "disabled": false,
+          "ariaPressed": "false",
+          "title": ""
+        },
+        "scenarioValue": "normal",
+        "speedValue": "3.5",
+        "manualBadge": "AUTO LOCK",
+        "manual": [
+          {
+            "command": "select",
+            "text": "Select joint",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "stage",
+            "text": "Stage joint",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "block-up",
+            "text": "Block up",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "block-down",
+            "text": "Block down",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "slips",
+            "text": "Open slips",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "elevator",
+            "text": "Unlatch elevators",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "tong-swing",
+            "text": "Swing tongs in",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "tong-clamp",
+            "text": "Clamp tongs",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "makeup",
+            "text": "Apply rotation",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "circulation",
+            "text": "Start circulation",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "safe",
+            "text": "Route crew safe",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          }
+        ],
+        "panels": [
+          {
+            "panel": "ops",
+            "active": false,
+            "expanded": "false"
+          },
+          {
+            "panel": "scene",
+            "active": true,
+            "expanded": "true"
+          },
+          {
+            "panel": "data",
+            "active": false,
+            "expanded": "false"
+          }
+        ],
+        "canvas": {
+          "width": 1440,
+          "height": 900,
+          "clientWidth": 1440,
+          "clientHeight": 900,
+          "webgl": true
+        },
+        "bodyOverflowX": 0
+      },
+      "screenshot": "/Users/cameron/Documents/3D Project/onshore-rig-casing-simulator/qa-evidence/rig-browser-control-20260621/screenshots/04-camera-power-tongs.png"
+    },
+    {
+      "action": "pause running operation",
+      "state": {
+        "label": "paused",
+        "currentState": "PAUSED · MAKEUP CONNECTION",
+        "speedLabel": "3.5x",
+        "activeCamera": "Power Tongs",
+        "emergencyStopStatus": "CLEAR",
+        "jointCount": "0",
+        "depthLabel": "0.0 ft",
+        "progressLabel": "0%",
+        "logHead": "21:40:12 |  | Simulation paused. |  | 21:40:11 | ",
+        "start": {
+          "text": "START",
+          "disabled": true,
+          "ariaPressed": null,
+          "title": "Operation is already active."
+        },
+        "pause": {
+          "text": "RESUME",
+          "disabled": false,
+          "ariaPressed": null,
+          "title": "Resume operation."
+        },
+        "reset": {
+          "text": "RESET",
+          "disabled": false,
+          "ariaPressed": null,
+          "title": ""
+        },
+        "estop": {
+          "text": "E-STOP",
+          "disabled": false,
+          "ariaPressed": null,
+          "title": ""
+        },
+        "mode": {
+          "text": "AUTO",
+          "disabled": false,
+          "ariaPressed": "false",
+          "title": ""
+        },
+        "scenarioValue": "normal",
+        "speedValue": "3.5",
+        "manualBadge": "AUTO LOCK",
+        "manual": [
+          {
+            "command": "select",
+            "text": "Select joint",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "stage",
+            "text": "Stage joint",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "block-up",
+            "text": "Block up",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "block-down",
+            "text": "Block down",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "slips",
+            "text": "Open slips",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "elevator",
+            "text": "Unlatch elevators",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "tong-swing",
+            "text": "Swing tongs out",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "tong-clamp",
+            "text": "Clamp tongs",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "makeup",
+            "text": "Apply rotation",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "circulation",
+            "text": "Start circulation",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "safe",
+            "text": "Route crew safe",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          }
+        ],
+        "panels": [
+          {
+            "panel": "ops",
+            "active": false,
+            "expanded": "false"
+          },
+          {
+            "panel": "scene",
+            "active": true,
+            "expanded": "true"
+          },
+          {
+            "panel": "data",
+            "active": false,
+            "expanded": "false"
+          }
+        ],
+        "canvas": {
+          "width": 1440,
+          "height": 900,
+          "clientWidth": 1440,
+          "clientHeight": 900,
+          "webgl": true
+        },
+        "bodyOverflowX": 0
+      },
+      "screenshot": "/Users/cameron/Documents/3D Project/onshore-rig-casing-simulator/qa-evidence/rig-browser-control-20260621/screenshots/05-paused.png"
+    },
+    {
+      "action": "resume running operation",
+      "state": {
+        "label": "resumed",
+        "currentState": "MAKEUP CONNECTION",
+        "speedLabel": "3.5x",
+        "activeCamera": "Power Tongs",
+        "emergencyStopStatus": "CLEAR",
+        "jointCount": "0",
+        "depthLabel": "0.0 ft",
+        "progressLabel": "0%",
+        "logHead": "21:40:14 |  | Power tongs clamped. |  | 21:40:14 | ",
+        "start": {
+          "text": "START",
+          "disabled": true,
+          "ariaPressed": null,
+          "title": "Operation is already active."
+        },
+        "pause": {
+          "text": "PAUSE",
+          "disabled": false,
+          "ariaPressed": null,
+          "title": "Pause operation."
+        },
+        "reset": {
+          "text": "RESET",
+          "disabled": false,
+          "ariaPressed": null,
+          "title": ""
+        },
+        "estop": {
+          "text": "E-STOP",
+          "disabled": false,
+          "ariaPressed": null,
+          "title": ""
+        },
+        "mode": {
+          "text": "AUTO",
+          "disabled": false,
+          "ariaPressed": "false",
+          "title": ""
+        },
+        "scenarioValue": "normal",
+        "speedValue": "3.5",
+        "manualBadge": "AUTO LOCK",
+        "manual": [
+          {
+            "command": "select",
+            "text": "Select joint",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "stage",
+            "text": "Stage joint",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "block-up",
+            "text": "Block up",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "block-down",
+            "text": "Block down",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "slips",
+            "text": "Open slips",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "elevator",
+            "text": "Unlatch elevators",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "tong-swing",
+            "text": "Swing tongs out",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "tong-clamp",
+            "text": "Release tongs",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "makeup",
+            "text": "Apply rotation",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "circulation",
+            "text": "Start circulation",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "safe",
+            "text": "Route crew safe",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          }
+        ],
+        "panels": [
+          {
+            "panel": "ops",
+            "active": false,
+            "expanded": "false"
+          },
+          {
+            "panel": "scene",
+            "active": true,
+            "expanded": "true"
+          },
+          {
+            "panel": "data",
+            "active": false,
+            "expanded": "false"
+          }
+        ],
+        "canvas": {
+          "width": 1440,
+          "height": 900,
+          "clientWidth": 1440,
+          "clientHeight": 900,
+          "webgl": true
+        },
+        "bodyOverflowX": 0
+      }
+    },
+    {
+      "action": "engage E-STOP",
+      "state": {
+        "label": "estop",
+        "currentState": "E-STOP",
+        "speedLabel": "3.5x",
+        "activeCamera": "Power Tongs",
+        "emergencyStopStatus": "ENGAGED",
+        "jointCount": "0",
+        "depthLabel": "0.0 ft",
+        "progressLabel": "0%",
+        "logHead": "21:40:14 |  | Emergency stop engaged. All simulated motion frozen. |  | 21:40:14 | ",
+        "start": {
+          "text": "START",
+          "disabled": true,
+          "ariaPressed": null,
+          "title": "Reset is required after E-stop."
+        },
+        "pause": {
+          "text": "RESUME",
+          "disabled": true,
+          "ariaPressed": null,
+          "title": "Pause is available while an operation is running."
+        },
+        "reset": {
+          "text": "RESET",
+          "disabled": false,
+          "ariaPressed": null,
+          "title": ""
+        },
+        "estop": {
+          "text": "E-STOP",
+          "disabled": true,
+          "ariaPressed": null,
+          "title": ""
+        },
+        "mode": {
+          "text": "AUTO",
+          "disabled": true,
+          "ariaPressed": "false",
+          "title": ""
+        },
+        "scenarioValue": "normal",
+        "speedValue": "3.5",
+        "manualBadge": "E-STOP LOCK",
+        "manual": [
+          {
+            "command": "select",
+            "text": "Select joint",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "stage",
+            "text": "Stage joint",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "block-up",
+            "text": "Block up",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "block-down",
+            "text": "Block down",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "slips",
+            "text": "Open slips",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "elevator",
+            "text": "Unlatch elevators",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "tong-swing",
+            "text": "Swing tongs out",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "tong-clamp",
+            "text": "Release tongs",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "makeup",
+            "text": "Apply rotation",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "circulation",
+            "text": "Start circulation",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "safe",
+            "text": "Route crew safe",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          }
+        ],
+        "panels": [
+          {
+            "panel": "ops",
+            "active": false,
+            "expanded": "false"
+          },
+          {
+            "panel": "scene",
+            "active": true,
+            "expanded": "true"
+          },
+          {
+            "panel": "data",
+            "active": false,
+            "expanded": "false"
+          }
+        ],
+        "canvas": {
+          "width": 1440,
+          "height": 900,
+          "clientWidth": 1440,
+          "clientHeight": 900,
+          "webgl": true
+        },
+        "bodyOverflowX": 0
+      },
+      "screenshot": "/Users/cameron/Documents/3D Project/onshore-rig-casing-simulator/qa-evidence/rig-browser-control-20260621/screenshots/06-estop.png"
+    },
+    {
+      "action": "reset after E-STOP",
+      "state": {
+        "label": "reset-after-estop",
+        "currentState": "RIG READY",
+        "speedLabel": "1.0x",
+        "activeCamera": "Overview",
+        "emergencyStopStatus": "CLEAR",
+        "jointCount": "0",
+        "depthLabel": "0.0 ft",
+        "progressLabel": "0%",
+        "logHead": "21:40:18 |  | Rig reset complete. All interlocks restored. |  | 21:40:14 | ",
+        "start": {
+          "text": "START",
+          "disabled": false,
+          "ariaPressed": null,
+          "title": "Start casing operation."
+        },
+        "pause": {
+          "text": "PAUSE",
+          "disabled": true,
+          "ariaPressed": null,
+          "title": "Pause is available while an operation is running."
+        },
+        "reset": {
+          "text": "RESET",
+          "disabled": false,
+          "ariaPressed": null,
+          "title": ""
+        },
+        "estop": {
+          "text": "E-STOP",
+          "disabled": false,
+          "ariaPressed": null,
+          "title": ""
+        },
+        "mode": {
+          "text": "AUTO",
+          "disabled": false,
+          "ariaPressed": "false",
+          "title": ""
+        },
+        "scenarioValue": "normal",
+        "speedValue": "1",
+        "manualBadge": "AUTO LOCK",
+        "manual": [
+          {
+            "command": "select",
+            "text": "Select joint",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "stage",
+            "text": "Stage joint",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "block-up",
+            "text": "Block up",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "block-down",
+            "text": "Block down",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "slips",
+            "text": "Open slips",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "elevator",
+            "text": "Latch elevators",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "tong-swing",
+            "text": "Swing tongs in",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "tong-clamp",
+            "text": "Clamp tongs",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "makeup",
+            "text": "Apply rotation",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "circulation",
+            "text": "Start circulation",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          },
+          {
+            "command": "safe",
+            "text": "Route crew safe",
+            "disabled": true,
+            "title": "Switch to Manual mode to enable direct equipment control."
+          }
+        ],
+        "panels": [
+          {
+            "panel": "ops",
+            "active": false,
+            "expanded": "false"
+          },
+          {
+            "panel": "scene",
+            "active": true,
+            "expanded": "true"
+          },
+          {
+            "panel": "data",
+            "active": false,
+            "expanded": "false"
+          }
+        ],
+        "canvas": {
+          "width": 1440,
+          "height": 900,
+          "clientWidth": 1440,
+          "clientHeight": 900,
+          "webgl": true
+        },
+        "bodyOverflowX": 0
+      },
+      "screenshot": "/Users/cameron/Documents/3D Project/onshore-rig-casing-simulator/qa-evidence/rig-browser-control-20260621/screenshots/07-reset-after-estop.png"
+    },
+    {
+      "action": "switch to Manual mode",
+      "state": {
+        "label": "manual-mode",
+        "currentState": "MANUAL · DIRECT CONTROL",
+        "speedLabel": "1.0x",
+        "activeCamera": "Overview",
+        "emergencyStopStatus": "CLEAR",
+        "jointCount": "0",
+        "depthLabel": "0.0 ft",
+        "progressLabel": "0%",
+        "logHead": "21:40:19 |  | Manual mode selected. Automated state progression held. |  | 21:40:18 | ",
+        "start": {
+          "text": "START",
+          "disabled": true,
+          "ariaPressed": null,
+          "title": "Operation is already active."
+        },
+        "pause": {
+          "text": "PAUSE",
+          "disabled": false,
+          "ariaPressed": null,
+          "title": "Pause operation."
+        },
+        "reset": {
+          "text": "RESET",
+          "disabled": false,
+          "ariaPressed": null,
+          "title": ""
+        },
+        "estop": {
+          "text": "E-STOP",
+          "disabled": false,
+          "ariaPressed": null,
+          "title": ""
+        },
+        "mode": {
+          "text": "MANUAL",
+          "disabled": false,
+          "ariaPressed": "true",
+          "title": ""
+        },
+        "scenarioValue": "normal",
+        "speedValue": "1",
+        "manualBadge": "DIRECT",
+        "manual": [
+          {
+            "command": "select",
+            "text": "Select joint",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "stage",
+            "text": "Stage joint",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "block-up",
+            "text": "Block up",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "block-down",
+            "text": "Block down",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "slips",
+            "text": "Open slips",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "elevator",
+            "text": "Latch elevators",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "tong-swing",
+            "text": "Swing tongs in",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "tong-clamp",
+            "text": "Clamp tongs",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "makeup",
+            "text": "Apply rotation",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "circulation",
+            "text": "Start circulation",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "safe",
+            "text": "Route crew safe",
+            "disabled": false,
+            "title": ""
+          }
+        ],
+        "panels": [
+          {
+            "panel": "ops",
+            "active": false,
+            "expanded": "false"
+          },
+          {
+            "panel": "scene",
+            "active": true,
+            "expanded": "true"
+          },
+          {
+            "panel": "data",
+            "active": false,
+            "expanded": "false"
+          }
+        ],
+        "canvas": {
+          "width": 1440,
+          "height": 900,
+          "clientWidth": 1440,
+          "clientHeight": 900,
+          "webgl": true
+        },
+        "bodyOverflowX": 0
+      },
+      "screenshot": "/Users/cameron/Documents/3D Project/onshore-rig-casing-simulator/qa-evidence/rig-browser-control-20260621/screenshots/08-manual-mode.png"
+    },
+    {
+      "action": "manual select joint",
+      "state": {
+        "label": "manual-select",
+        "currentState": "MANUAL · JOINT SELECTED",
+        "speedLabel": "1.0x",
+        "activeCamera": "Overview",
+        "emergencyStopStatus": "CLEAR",
+        "jointCount": "0",
+        "depthLabel": "0.0 ft",
+        "progressLabel": "0%",
+        "logHead": "21:40:21 |  | Manual selection: CSG-001. |  | 21:40:19 | ",
+        "start": {
+          "text": "START",
+          "disabled": true,
+          "ariaPressed": null,
+          "title": "Operation is already active."
+        },
+        "pause": {
+          "text": "PAUSE",
+          "disabled": false,
+          "ariaPressed": null,
+          "title": "Pause operation."
+        },
+        "reset": {
+          "text": "RESET",
+          "disabled": false,
+          "ariaPressed": null,
+          "title": ""
+        },
+        "estop": {
+          "text": "E-STOP",
+          "disabled": false,
+          "ariaPressed": null,
+          "title": ""
+        },
+        "mode": {
+          "text": "MANUAL",
+          "disabled": false,
+          "ariaPressed": "true",
+          "title": ""
+        },
+        "scenarioValue": "normal",
+        "speedValue": "1",
+        "manualBadge": "DIRECT",
+        "manual": [
+          {
+            "command": "select",
+            "text": "Select joint",
+            "disabled": true,
+            "title": ""
+          },
+          {
+            "command": "stage",
+            "text": "Stage joint",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "block-up",
+            "text": "Block up",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "block-down",
+            "text": "Block down",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "slips",
+            "text": "Open slips",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "elevator",
+            "text": "Latch elevators",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "tong-swing",
+            "text": "Swing tongs in",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "tong-clamp",
+            "text": "Clamp tongs",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "makeup",
+            "text": "Apply rotation",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "circulation",
+            "text": "Start circulation",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "safe",
+            "text": "Route crew safe",
+            "disabled": false,
+            "title": ""
+          }
+        ],
+        "panels": [
+          {
+            "panel": "ops",
+            "active": false,
+            "expanded": "false"
+          },
+          {
+            "panel": "scene",
+            "active": true,
+            "expanded": "true"
+          },
+          {
+            "panel": "data",
+            "active": false,
+            "expanded": "false"
+          }
+        ],
+        "canvas": {
+          "width": 1440,
+          "height": 900,
+          "clientWidth": 1440,
+          "clientHeight": 900,
+          "webgl": true
+        },
+        "bodyOverflowX": 0
+      }
+    },
+    {
+      "action": "manual stage joint",
+      "state": {
+        "label": "manual-stage",
+        "currentState": "MANUAL · STAGING JOINT",
+        "speedLabel": "1.0x",
+        "activeCamera": "Overview",
+        "emergencyStopStatus": "CLEAR",
+        "jointCount": "0",
+        "depthLabel": "0.0 ft",
+        "progressLabel": "0%",
+        "logHead": "21:40:22 |  | Manual stage command issued for CSG-001. |  | 21:40:21 | ",
+        "start": {
+          "text": "START",
+          "disabled": true,
+          "ariaPressed": null,
+          "title": "Operation is already active."
+        },
+        "pause": {
+          "text": "PAUSE",
+          "disabled": false,
+          "ariaPressed": null,
+          "title": "Pause operation."
+        },
+        "reset": {
+          "text": "RESET",
+          "disabled": false,
+          "ariaPressed": null,
+          "title": ""
+        },
+        "estop": {
+          "text": "E-STOP",
+          "disabled": false,
+          "ariaPressed": null,
+          "title": ""
+        },
+        "mode": {
+          "text": "MANUAL",
+          "disabled": false,
+          "ariaPressed": "true",
+          "title": ""
+        },
+        "scenarioValue": "normal",
+        "speedValue": "1",
+        "manualBadge": "BUSY",
+        "manual": [
+          {
+            "command": "select",
+            "text": "Select joint",
+            "disabled": true,
+            "title": ""
+          },
+          {
+            "command": "stage",
+            "text": "Stage joint",
+            "disabled": true,
+            "title": ""
+          },
+          {
+            "command": "block-up",
+            "text": "Block up",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "block-down",
+            "text": "Block down",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "slips",
+            "text": "Open slips",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "elevator",
+            "text": "Latch elevators",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "tong-swing",
+            "text": "Swing tongs in",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "tong-clamp",
+            "text": "Clamp tongs",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "makeup",
+            "text": "Apply rotation",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "circulation",
+            "text": "Start circulation",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "safe",
+            "text": "Route crew safe",
+            "disabled": false,
+            "title": ""
+          }
+        ],
+        "panels": [
+          {
+            "panel": "ops",
+            "active": false,
+            "expanded": "false"
+          },
+          {
+            "panel": "scene",
+            "active": true,
+            "expanded": "true"
+          },
+          {
+            "panel": "data",
+            "active": false,
+            "expanded": "false"
+          }
+        ],
+        "canvas": {
+          "width": 1440,
+          "height": 900,
+          "clientWidth": 1440,
+          "clientHeight": 900,
+          "webgl": true
+        },
+        "bodyOverflowX": 0
+      },
+      "screenshot": "/Users/cameron/Documents/3D Project/onshore-rig-casing-simulator/qa-evidence/rig-browser-control-20260621/screenshots/09-manual-stage.png"
+    },
+    {
+      "action": "mobile viewport default scene panel",
+      "state": {
+        "label": "mobile-default",
+        "currentState": "MANUAL · JOINT STAGED",
+        "speedLabel": "1.0x",
+        "activeCamera": "Overview",
+        "emergencyStopStatus": "CLEAR",
+        "jointCount": "0",
+        "depthLabel": "0.0 ft",
+        "progressLabel": "0%",
+        "logHead": "",
+        "start": {
+          "text": "START",
+          "disabled": true,
+          "ariaPressed": null,
+          "title": "Operation is already active."
+        },
+        "pause": {
+          "text": "PAUSE",
+          "disabled": false,
+          "ariaPressed": null,
+          "title": "Pause operation."
+        },
+        "reset": {
+          "text": "RESET",
+          "disabled": false,
+          "ariaPressed": null,
+          "title": ""
+        },
+        "estop": {
+          "text": "E-STOP",
+          "disabled": false,
+          "ariaPressed": null,
+          "title": ""
+        },
+        "mode": {
+          "text": "MANUAL",
+          "disabled": false,
+          "ariaPressed": "true",
+          "title": ""
+        },
+        "scenarioValue": "normal",
+        "speedValue": "1",
+        "manualBadge": "DIRECT",
+        "manual": [
+          {
+            "command": "select",
+            "text": "Select joint",
+            "disabled": true,
+            "title": ""
+          },
+          {
+            "command": "stage",
+            "text": "Stage joint",
+            "disabled": true,
+            "title": ""
+          },
+          {
+            "command": "block-up",
+            "text": "Block up",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "block-down",
+            "text": "Block down",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "slips",
+            "text": "Open slips",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "elevator",
+            "text": "Latch elevators",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "tong-swing",
+            "text": "Swing tongs in",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "tong-clamp",
+            "text": "Clamp tongs",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "makeup",
+            "text": "Apply rotation",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "circulation",
+            "text": "Start circulation",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "safe",
+            "text": "Route crew safe",
+            "disabled": false,
+            "title": ""
+          }
+        ],
+        "panels": [
+          {
+            "panel": "ops",
+            "active": false,
+            "expanded": "false"
+          },
+          {
+            "panel": "scene",
+            "active": true,
+            "expanded": "true"
+          },
+          {
+            "panel": "data",
+            "active": false,
+            "expanded": "false"
+          }
+        ],
+        "canvas": {
+          "width": 430,
+          "height": 932,
+          "clientWidth": 430,
+          "clientHeight": 932,
+          "webgl": true
+        },
+        "bodyOverflowX": 0
+      },
+      "screenshot": "/Users/cameron/Documents/3D Project/onshore-rig-casing-simulator/qa-evidence/rig-browser-control-20260621/screenshots/10-mobile-default.png"
+    },
+    {
+      "action": "open mobile OPS drawer",
+      "state": {
+        "label": "mobile-ops",
+        "currentState": "MANUAL · JOINT STAGED",
+        "speedLabel": "1.0x",
+        "activeCamera": "Overview",
+        "emergencyStopStatus": "CLEAR",
+        "jointCount": "0",
+        "depthLabel": "0.0 ft",
+        "progressLabel": "0%",
+        "logHead": "",
+        "start": {
+          "text": "START",
+          "disabled": true,
+          "ariaPressed": null,
+          "title": "Operation is already active."
+        },
+        "pause": {
+          "text": "PAUSE",
+          "disabled": false,
+          "ariaPressed": null,
+          "title": "Pause operation."
+        },
+        "reset": {
+          "text": "RESET",
+          "disabled": false,
+          "ariaPressed": null,
+          "title": ""
+        },
+        "estop": {
+          "text": "E-STOP",
+          "disabled": false,
+          "ariaPressed": null,
+          "title": ""
+        },
+        "mode": {
+          "text": "MANUAL",
+          "disabled": false,
+          "ariaPressed": "true",
+          "title": ""
+        },
+        "scenarioValue": "normal",
+        "speedValue": "1",
+        "manualBadge": "DIRECT",
+        "manual": [
+          {
+            "command": "select",
+            "text": "Select joint",
+            "disabled": true,
+            "title": ""
+          },
+          {
+            "command": "stage",
+            "text": "Stage joint",
+            "disabled": true,
+            "title": ""
+          },
+          {
+            "command": "block-up",
+            "text": "Block up",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "block-down",
+            "text": "Block down",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "slips",
+            "text": "Open slips",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "elevator",
+            "text": "Latch elevators",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "tong-swing",
+            "text": "Swing tongs in",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "tong-clamp",
+            "text": "Clamp tongs",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "makeup",
+            "text": "Apply rotation",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "circulation",
+            "text": "Start circulation",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "safe",
+            "text": "Route crew safe",
+            "disabled": false,
+            "title": ""
+          }
+        ],
+        "panels": [
+          {
+            "panel": "ops",
+            "active": true,
+            "expanded": "true"
+          },
+          {
+            "panel": "scene",
+            "active": false,
+            "expanded": "false"
+          },
+          {
+            "panel": "data",
+            "active": false,
+            "expanded": "false"
+          }
+        ],
+        "canvas": {
+          "width": 430,
+          "height": 932,
+          "clientWidth": 430,
+          "clientHeight": 932,
+          "webgl": true
+        },
+        "bodyOverflowX": 0
+      },
+      "screenshot": "/Users/cameron/Documents/3D Project/onshore-rig-casing-simulator/qa-evidence/rig-browser-control-20260621/screenshots/11-mobile-ops.png"
+    },
+    {
+      "action": "open mobile DATA drawer",
+      "state": {
+        "label": "mobile-data",
+        "currentState": "MANUAL · JOINT STAGED",
+        "speedLabel": "1.0x",
+        "activeCamera": "Overview",
+        "emergencyStopStatus": "CLEAR",
+        "jointCount": "0",
+        "depthLabel": "0.0 ft",
+        "progressLabel": "0%",
+        "logHead": "21:40:25 |  | Manual stage complete: CSG-001. |  | 21:40:22 | ",
+        "start": {
+          "text": "START",
+          "disabled": true,
+          "ariaPressed": null,
+          "title": "Operation is already active."
+        },
+        "pause": {
+          "text": "PAUSE",
+          "disabled": false,
+          "ariaPressed": null,
+          "title": "Pause operation."
+        },
+        "reset": {
+          "text": "RESET",
+          "disabled": false,
+          "ariaPressed": null,
+          "title": ""
+        },
+        "estop": {
+          "text": "E-STOP",
+          "disabled": false,
+          "ariaPressed": null,
+          "title": ""
+        },
+        "mode": {
+          "text": "MANUAL",
+          "disabled": false,
+          "ariaPressed": "true",
+          "title": ""
+        },
+        "scenarioValue": "normal",
+        "speedValue": "1",
+        "manualBadge": "DIRECT",
+        "manual": [
+          {
+            "command": "select",
+            "text": "Select joint",
+            "disabled": true,
+            "title": ""
+          },
+          {
+            "command": "stage",
+            "text": "Stage joint",
+            "disabled": true,
+            "title": ""
+          },
+          {
+            "command": "block-up",
+            "text": "Block up",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "block-down",
+            "text": "Block down",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "slips",
+            "text": "Open slips",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "elevator",
+            "text": "Latch elevators",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "tong-swing",
+            "text": "Swing tongs in",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "tong-clamp",
+            "text": "Clamp tongs",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "makeup",
+            "text": "Apply rotation",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "circulation",
+            "text": "Start circulation",
+            "disabled": false,
+            "title": ""
+          },
+          {
+            "command": "safe",
+            "text": "Route crew safe",
+            "disabled": false,
+            "title": ""
+          }
+        ],
+        "panels": [
+          {
+            "panel": "ops",
+            "active": false,
+            "expanded": "false"
+          },
+          {
+            "panel": "scene",
+            "active": false,
+            "expanded": "false"
+          },
+          {
+            "panel": "data",
+            "active": true,
+            "expanded": "true"
+          }
+        ],
+        "canvas": {
+          "width": 430,
+          "height": 932,
+          "clientWidth": 430,
+          "clientHeight": 932,
+          "webgl": true
+        },
+        "bodyOverflowX": 0
+      },
+      "screenshot": "/Users/cameron/Documents/3D Project/onshore-rig-casing-simulator/qa-evidence/rig-browser-control-20260621/screenshots/12-mobile-data.png"
+    },
+    {
+      "action": "select high wind scenario and start",
+      "state": {
+        "currentState": "WIND HOLD",
+        "scenarioValue": "high_wind",
+        "windLabel": "38.5 mph",
+        "crewSafetyStatus": "CLEAR",
+        "logHead": "21:41:51 |  | Wind hold active at 38.0 mph. Hoisting paused. |  | 21:41:51 |  | Automatic casing operation started. | ",
+        "startDisabled": true,
+        "bodyOverflowX": 0,
+        "canvas": {
+          "width": 1440,
+          "height": 900,
+          "webgl": true
+        }
+      },
+      "screenshot": "/Users/cameron/Documents/3D Project/onshore-rig-casing-simulator/qa-evidence/rig-browser-control-20260621/screenshots/13-scenario-high-wind.png"
+    }
+  ],
+  "consoleEvents": [
+    {
+      "type": "debug",
+      "text": "[vite] connecting..."
+    },
+    {
+      "type": "debug",
+      "text": "[vite] connected."
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "debug",
+      "text": "[vite] connecting...",
+      "source": "scenario-pass"
+    },
+    {
+      "type": "debug",
+      "text": "[vite] connected.",
+      "source": "scenario-pass"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "source": "scenario-pass"
+    }
+  ]
+}

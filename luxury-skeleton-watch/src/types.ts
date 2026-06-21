@@ -1,6 +1,6 @@
 export type CaseFinish = 'steel' | 'rose' | 'dlc'
 export type StrapColor = 'obsidian' | 'tobacco' | 'navy' | 'oxblood'
-export type CrownMode = 'wind' | 'set'
+export type CrownMode = 'wind' | 'set-time'
 
 export interface HoverInfo {
   id: string
@@ -15,10 +15,10 @@ export interface WatchSettings {
   paused: boolean
   finish: CaseFinish
   strapColor: StrapColor
+  crownMode: CrownMode
   mechanicsSpeed: number
   timeOffsetMinutes: number
   powerReserve: number
-  crownMode: CrownMode
   chronographRunning: boolean
   chronographResetKey: number
   cameraResetKey: number

@@ -1,8 +1,8 @@
 import { OrbitControls } from '@react-three/drei'
 import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
-import type { ComponentRef } from 'react'
 import * as THREE from 'three'
+import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib'
 
 interface CameraRigProps {
   resetKey: number
@@ -22,8 +22,6 @@ interface TransitionState {
   toTarget: THREE.Vector3
 }
 
-type OrbitControlsHandle = ComponentRef<typeof OrbitControls>
-
 export function CameraRig({
   resetKey,
   exploded,
@@ -31,7 +29,7 @@ export function CameraRig({
   touchMode,
   onInteractionStart,
 }: CameraRigProps) {
-  const controls = useRef<OrbitControlsHandle>(null)
+  const controls = useRef<OrbitControlsImpl>(null)
   const camera = useThree((state) => state.camera)
   const size = useThree((state) => state.size)
   const isNarrow = size.width / Math.max(size.height, 1) < 0.78

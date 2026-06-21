@@ -24,7 +24,6 @@ export function Watch({
 }: WatchProps) {
   const shared = { activePart, onPartHover }
   const movementPaused = settings.paused || settings.powerReserve <= 0.01
-  const effectiveChronographRunning = settings.chronographRunning && !movementPaused
 
   return (
     <group rotation-x={0.035}>
@@ -37,11 +36,6 @@ export function Watch({
         paused={movementPaused}
         mechanicsSpeed={settings.mechanicsSpeed}
         timeOffsetMinutes={settings.timeOffsetMinutes}
-        powerReserve={settings.powerReserve}
-        windingPulse={settings.windPulse}
-        crownMode={settings.crownMode}
-        chronographRunning={settings.chronographRunning}
-        chronographResetKey={settings.chronographResetKey}
       />
 
       <DialAssembly
@@ -50,7 +44,7 @@ export function Watch({
         finish={settings.finish}
         powerReserve={settings.powerReserve}
         timeOffsetMinutes={settings.timeOffsetMinutes}
-        chronographRunning={effectiveChronographRunning}
+        chronographRunning={settings.chronographRunning}
         chronographResetKey={settings.chronographResetKey}
         paused={movementPaused}
       />
@@ -67,7 +61,6 @@ export function Watch({
         {...shared}
         exploded={settings.exploded}
         finish={settings.finish}
-        crownMode={settings.crownMode}
         windPulse={settings.windPulse}
         onWind={onWind}
         onToggleChronograph={onToggleChronograph}

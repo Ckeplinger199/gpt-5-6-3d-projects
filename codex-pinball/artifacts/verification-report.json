@@ -1,0 +1,852 @@
+{
+  "passed": true,
+  "canvas": {
+    "width": 900,
+    "height": 1400
+  },
+  "launch": true,
+  "shooterLaneHold": true,
+  "ballSaveStartsOnLaunch": true,
+  "keyboardAndArrowFlippers": true,
+  "touchControls": true,
+  "bumperScore": true,
+  "agentMode": true,
+  "buildJackpotAndShipIt": true,
+  "evalGate": true,
+  "tokenMultiball": true,
+  "nudgeAndTilt": true,
+  "drainBonusGameOverAndRestart": true,
+  "pauseEscapeMuteRestartFullscreenHandlers": true,
+  "sustainedPlay": {
+    "launches": 16,
+    "restarts": 2,
+    "maxScore": 35100,
+    "final": {
+      "mode": "PLAYING",
+      "score": 18400,
+      "highScore": 210050,
+      "audioMuted": false,
+      "alert": "BALL SAVE 7s // COMBO x1",
+      "focusY": 443,
+      "ballPositions": [
+        {
+          "id": 27,
+          "x": 739,
+          "y": 443
+        }
+      ],
+      "ballCount": {
+        "current": 2,
+        "total": 3,
+        "remaining": 2
+      },
+      "activeBalls": 1,
+      "flipperStates": {
+        "left": {
+          "active": false,
+          "angle": 0.28
+        },
+        "right": {
+          "active": false,
+          "angle": 2.862
+        }
+      },
+      "plunger": {
+        "charging": false,
+        "power": 0,
+        "ballReady": false
+      },
+      "ballSave": {
+        "active": true,
+        "remainingMs": 6100,
+        "used": true
+      },
+      "missionState": {
+        "terminalLanes": [
+          false,
+          false,
+          false
+        ],
+        "buildJackpotLit": false,
+        "codexTargets": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "agentMode": false,
+        "agentModeMs": 0,
+        "gateProgress": 2,
+        "bonusMultiplier": 1,
+        "shipItMode": false,
+        "shipItMs": 0,
+        "contextSpins": 0
+      },
+      "multiballState": {
+        "active": false,
+        "lockedBalls": 0,
+        "ballsInPlay": 1,
+        "jackpots": 0
+      },
+      "tilt": {
+        "meter": 0,
+        "warnings": 0,
+        "lockedOut": false
+      },
+      "currentTableEvents": [
+        {
+          "at": 140078,
+          "event": "EVAL RECHECK +600"
+        },
+        {
+          "at": 140212,
+          "event": "EVAL RECHECK +600"
+        },
+        {
+          "at": 141128,
+          "event": "OUTLANE:RIGHT"
+        },
+        {
+          "at": 141598,
+          "event": "BALL SAVE"
+        },
+        {
+          "at": 142362,
+          "event": "REPLACEMENT BALL SERVED"
+        },
+        {
+          "at": 143675,
+          "event": "BALL LAUNCHED 76%"
+        },
+        {
+          "at": 144442,
+          "event": "SHOOTER GATE OPEN"
+        }
+      ]
+    }
+  },
+  "responsiveLayouts": {
+    "desktop": {
+      "classes": [],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "body": {
+        "width": 1440,
+        "height": 900
+      },
+      "game": {
+        "left": 0,
+        "top": 0,
+        "right": 1440,
+        "bottom": 900,
+        "width": 1440,
+        "height": 900
+      },
+      "canvas": {
+        "left": 430,
+        "top": 0,
+        "right": 1008.5625,
+        "bottom": 900,
+        "width": 578.5625,
+        "height": 900
+      },
+      "dock": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "leftFlipper": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "rightFlipper": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "launch": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "nudgeLeft": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "nudgeUp": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "nudgeRight": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "start": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "compactHud": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "compactHudDisplay": "none",
+      "touchUiDisplay": "none"
+    },
+    "laptop": {
+      "classes": [],
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "body": {
+        "width": 1280,
+        "height": 800
+      },
+      "game": {
+        "left": 0,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "width": 1280,
+        "height": 800
+      },
+      "canvas": {
+        "left": 382,
+        "top": 0,
+        "right": 896.28125,
+        "bottom": 800,
+        "width": 514.28125,
+        "height": 800
+      },
+      "dock": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "leftFlipper": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "rightFlipper": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "launch": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "nudgeLeft": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "nudgeUp": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "nudgeRight": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "start": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "compactHud": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "compactHudDisplay": "none",
+      "touchUiDisplay": "none"
+    },
+    "tabletPortrait": {
+      "classes": [
+        "touch-capable"
+      ],
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "body": {
+        "width": 768,
+        "height": 1024
+      },
+      "game": {
+        "left": 0,
+        "top": 0,
+        "right": 768,
+        "bottom": 932,
+        "width": 768,
+        "height": 932
+      },
+      "canvas": {
+        "left": 84,
+        "top": 0,
+        "right": 683.140625,
+        "bottom": 932,
+        "width": 599.140625,
+        "height": 932
+      },
+      "dock": {
+        "left": 0,
+        "top": 932,
+        "right": 768,
+        "bottom": 1024,
+        "width": 768,
+        "height": 92
+      },
+      "leftFlipper": {
+        "left": 10,
+        "top": 941,
+        "right": 277.640625,
+        "bottom": 1016,
+        "width": 267.640625,
+        "height": 75
+      },
+      "rightFlipper": {
+        "left": 490.34375,
+        "top": 941,
+        "right": 758,
+        "bottom": 1016,
+        "width": 267.65625,
+        "height": 75
+      },
+      "launch": {
+        "left": 287.640625,
+        "top": 941,
+        "right": 480.34375,
+        "bottom": 1016,
+        "width": 192.703125,
+        "height": 75
+      },
+      "nudgeLeft": {
+        "left": 8,
+        "top": 10,
+        "right": 52,
+        "bottom": 54,
+        "width": 44,
+        "height": 44
+      },
+      "nudgeUp": {
+        "left": 8,
+        "top": 60,
+        "right": 52,
+        "bottom": 104,
+        "width": 44,
+        "height": 44
+      },
+      "nudgeRight": {
+        "left": 8,
+        "top": 110,
+        "right": 52,
+        "bottom": 154,
+        "width": 44,
+        "height": 44
+      },
+      "start": {
+        "left": 702,
+        "top": 10,
+        "right": 760,
+        "bottom": 54,
+        "width": 58,
+        "height": 44
+      },
+      "compactHud": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "compactHudDisplay": "none",
+      "touchUiDisplay": "block"
+    },
+    "tabletLandscape": {
+      "classes": [
+        "touch-capable"
+      ],
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "body": {
+        "width": 1024,
+        "height": 768
+      },
+      "game": {
+        "left": 0,
+        "top": 0,
+        "right": 1024,
+        "bottom": 676,
+        "width": 1024,
+        "height": 676
+      },
+      "canvas": {
+        "left": 294,
+        "top": 0,
+        "right": 728.5625,
+        "bottom": 676,
+        "width": 434.5625,
+        "height": 676
+      },
+      "dock": {
+        "left": 0,
+        "top": 676,
+        "right": 1024,
+        "bottom": 768,
+        "width": 1024,
+        "height": 92
+      },
+      "leftFlipper": {
+        "left": 10,
+        "top": 685,
+        "right": 371.75,
+        "bottom": 760,
+        "width": 361.75,
+        "height": 75
+      },
+      "rightFlipper": {
+        "left": 652.234375,
+        "top": 685,
+        "right": 1014,
+        "bottom": 760,
+        "width": 361.765625,
+        "height": 75
+      },
+      "launch": {
+        "left": 381.75,
+        "top": 685,
+        "right": 642.234375,
+        "bottom": 760,
+        "width": 260.484375,
+        "height": 75
+      },
+      "nudgeLeft": {
+        "left": 8,
+        "top": 10,
+        "right": 52,
+        "bottom": 54,
+        "width": 44,
+        "height": 44
+      },
+      "nudgeUp": {
+        "left": 8,
+        "top": 60,
+        "right": 52,
+        "bottom": 104,
+        "width": 44,
+        "height": 44
+      },
+      "nudgeRight": {
+        "left": 8,
+        "top": 110,
+        "right": 52,
+        "bottom": 154,
+        "width": 44,
+        "height": 44
+      },
+      "start": {
+        "left": 958,
+        "top": 10,
+        "right": 1016,
+        "bottom": 54,
+        "width": 58,
+        "height": 44
+      },
+      "compactHud": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "compactHudDisplay": "none",
+      "touchUiDisplay": "block"
+    },
+    "mobilePortrait": {
+      "classes": [
+        "touch-capable"
+      ],
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "body": {
+        "width": 390,
+        "height": 844
+      },
+      "game": {
+        "left": 0,
+        "top": 0,
+        "right": 390,
+        "bottom": 752,
+        "width": 390,
+        "height": 752
+      },
+      "canvas": {
+        "left": 0,
+        "top": 72,
+        "right": 390,
+        "bottom": 678.65625,
+        "width": 390,
+        "height": 606.65625
+      },
+      "dock": {
+        "left": 0,
+        "top": 752,
+        "right": 390,
+        "bottom": 844,
+        "width": 390,
+        "height": 92
+      },
+      "leftFlipper": {
+        "left": 7,
+        "top": 761,
+        "right": 140.078125,
+        "bottom": 836,
+        "width": 133.078125,
+        "height": 75
+      },
+      "rightFlipper": {
+        "left": 249.90625,
+        "top": 761,
+        "right": 382.984375,
+        "bottom": 836,
+        "width": 133.078125,
+        "height": 75
+      },
+      "launch": {
+        "left": 147.078125,
+        "top": 761,
+        "right": 242.90625,
+        "bottom": 836,
+        "width": 95.828125,
+        "height": 75
+      },
+      "nudgeLeft": {
+        "left": 8,
+        "top": 8,
+        "right": 50,
+        "bottom": 50,
+        "width": 42,
+        "height": 42
+      },
+      "nudgeUp": {
+        "left": 54,
+        "top": 8,
+        "right": 96,
+        "bottom": 50,
+        "width": 42,
+        "height": 42
+      },
+      "nudgeRight": {
+        "left": 100,
+        "top": 8,
+        "right": 142,
+        "bottom": 50,
+        "width": 42,
+        "height": 42
+      },
+      "start": {
+        "left": 192,
+        "top": 8,
+        "right": 244,
+        "bottom": 50,
+        "width": 52,
+        "height": 42
+      },
+      "compactHud": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "compactHudDisplay": "none",
+      "touchUiDisplay": "block"
+    },
+    "mobileLandscape": {
+      "classes": [
+        "touch-capable",
+        "compact-landscape"
+      ],
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "body": {
+        "width": 844,
+        "height": 390
+      },
+      "game": {
+        "left": 126,
+        "top": 48,
+        "right": 718,
+        "bottom": 390,
+        "width": 592,
+        "height": 342
+      },
+      "canvas": {
+        "left": 152,
+        "top": -450,
+        "right": 692,
+        "bottom": 390,
+        "width": 540,
+        "height": 840
+      },
+      "dock": {
+        "left": 0,
+        "top": 48,
+        "right": 844,
+        "bottom": 390,
+        "width": 844,
+        "height": 342
+      },
+      "leftFlipper": {
+        "left": 10,
+        "top": 282,
+        "right": 118,
+        "bottom": 378,
+        "width": 108,
+        "height": 96
+      },
+      "rightFlipper": {
+        "left": 726,
+        "top": 282,
+        "right": 834,
+        "bottom": 378,
+        "width": 108,
+        "height": 96
+      },
+      "launch": {
+        "left": 726,
+        "top": 102,
+        "right": 834,
+        "bottom": 174,
+        "width": 108,
+        "height": 72
+      },
+      "nudgeLeft": {
+        "left": 8,
+        "top": 3,
+        "right": 52,
+        "bottom": 47,
+        "width": 44,
+        "height": 44
+      },
+      "nudgeUp": {
+        "left": 55,
+        "top": 3,
+        "right": 99,
+        "bottom": 47,
+        "width": 44,
+        "height": 44
+      },
+      "nudgeRight": {
+        "left": 102,
+        "top": 3,
+        "right": 146,
+        "bottom": 47,
+        "width": 44,
+        "height": 44
+      },
+      "start": {
+        "left": 645,
+        "top": 3,
+        "right": 695,
+        "bottom": 47,
+        "width": 50,
+        "height": 44
+      },
+      "compactHud": {
+        "left": 154,
+        "top": 0,
+        "right": 646,
+        "bottom": 48,
+        "width": 492,
+        "height": 48
+      },
+      "compactHudDisplay": "grid",
+      "touchUiDisplay": "block"
+    }
+  },
+  "liveOrientationResize": true,
+  "consoleMessages": [],
+  "finalState": {
+    "mode": "PLAYING",
+    "score": 0,
+    "highScore": 0,
+    "audioMuted": false,
+    "alert": "BALL DEPLOYED TO PLAYFIELD",
+    "focusY": 433,
+    "ballPositions": [
+      {
+        "id": 1,
+        "x": 807,
+        "y": 433
+      }
+    ],
+    "ballCount": {
+      "current": 1,
+      "total": 3,
+      "remaining": 3
+    },
+    "activeBalls": 1,
+    "flipperStates": {
+      "left": {
+        "active": false,
+        "angle": 0.28
+      },
+      "right": {
+        "active": false,
+        "angle": 2.862
+      }
+    },
+    "plunger": {
+      "charging": false,
+      "power": 0,
+      "ballReady": false
+    },
+    "ballSave": {
+      "active": true,
+      "remainingMs": 7083,
+      "used": false
+    },
+    "missionState": {
+      "terminalLanes": [
+        false,
+        false,
+        false
+      ],
+      "buildJackpotLit": false,
+      "codexTargets": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "agentMode": false,
+      "agentModeMs": 0,
+      "gateProgress": 0,
+      "bonusMultiplier": 1,
+      "shipItMode": false,
+      "shipItMs": 0,
+      "contextSpins": 0
+    },
+    "multiballState": {
+      "active": false,
+      "lockedBalls": 0,
+      "ballsInPlay": 1,
+      "jackpots": 0
+    },
+    "tilt": {
+      "meter": 0,
+      "warnings": 0,
+      "lockedOut": false
+    },
+    "currentTableEvents": [
+      {
+        "at": 283,
+        "event": "NEW GAME"
+      },
+      {
+        "at": 283,
+        "event": "BALL SERVED"
+      },
+      {
+        "at": 467,
+        "event": "LEFT FLIPPER"
+      },
+      {
+        "at": 483,
+        "event": "RIGHT FLIPPER"
+      },
+      {
+        "at": 700,
+        "event": "NUDGE LEFT"
+      },
+      {
+        "at": 2399,
+        "event": "BALL LAUNCHED 76%"
+      },
+      {
+        "at": 3132,
+        "event": "SHOOTER GATE OPEN"
+      }
+    ]
+  }
+}

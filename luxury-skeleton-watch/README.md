@@ -1,28 +1,8 @@
-# Asterion H-01
+# Asterion H-01 · Interactive Skeleton Watch
 
-An interactive, procedural luxury skeleton watch built with React, TypeScript, React Three Fiber, Drei, and Three.js.
+A procedural luxury mechanical-watch product demo built with React, TypeScript, React Three Fiber, Drei, and Three.js. Every visible component is generated in code; the project uses no external 3D models, HDR files, fonts, or runtime asset downloads.
 
-Every visible watch component is generated in code: no external 3D models, HDR files, hosted fonts, or runtime asset downloads.
-
-## Monorepo note
-
-This project is included as the watch entry in the public `gpt-5-6-3d-projects` gallery. It can still be run and built independently from this folder.
-
-## Features
-
-- Fully procedural skeleton watch: case, lugs, bezel, sapphire, dial, hands, bridges, gears, rotor, jewels, screws, crown, pushers, strap, and caseback.
-- Multi-layer openworked calibre with mainspring barrel, meshed train wheels, visible pivot jewels, keyless works, and a tourbillon-style escapement.
-- Explicit crown modes:
-  - `Wind` tensions the mainspring reserve through the keyless works.
-  - `Set` advances the hands in 15-minute steps without adding reserve.
-- Working chronograph controls with a visible column-wheel-style mechanism, coupling clutch, brake lever, drive wheel, running state, and reset.
-- Complications for GMT, date, moon phase, power reserve, and chronograph.
-- Exploded mode separates the crystal, bezel, dial, hands, movement, and caseback into a readable layer stack.
-- Calibre tour buttons highlight the keyless works, barrel, chronograph works, and escapement.
-- Responsive controls: desktop side panel, touch-friendly tablet/mobile bottom sheet, collision-aware hover/tap labels, and adaptive camera framing.
-- Production build uses local icons, relative Vite asset paths, code-split vendor chunks, ACES tone mapping, bloom, SMAA, and adaptive DPR.
-
-## Run Locally
+## Run locally
 
 Requires Node.js `^20.19.0` or `>=22.12.0`.
 
@@ -33,46 +13,50 @@ npm run dev
 
 Open the local URL printed by Vite.
 
-## Verify
+## Production build
 
 ```bash
-npm run lint
 npm run build
+npm run preview
 ```
 
-The production build is emitted to `dist/`.
-
-## Deploy
-
-This repo includes a GitHub Pages workflow at `.github/workflows/pages.yml`.
-
-On pushes to `main`, GitHub Actions runs:
-
-```bash
-npm ci
-npm run lint
-npm run build
-```
-
-Then it publishes `dist/` to GitHub Pages.
-
-The Vite config uses `base: './'`, so the static build works from the repository Pages subpath.
+The deployable static site is written to `dist/`. Vite uses a relative base path, so the build can be hosted at a domain root or under a subdirectory.
 
 ## Controls
 
-- Drag/swipe to orbit.
-- Scroll/pinch to zoom.
-- `Exploded` separates the watch into layered mechanical assemblies.
-- `Pause` freezes the animated mechanics.
-- `Reframe` returns the camera to the current layout's optimal view.
-- Case finish switches between steel, rose, and DLC material systems.
-- Strap swatches change the procedural leather color.
-- Crown mode switches between winding and hand-setting behavior.
-- Crown action winds reserve in `Wind` mode or advances time in `Set` mode.
-- Chronograph controls start, stop, and reset the 30-second register.
-- Calibre tour buttons intentionally focus the most important mechanisms.
+- Drag with a mouse or swipe on touch to orbit; use the wheel or pinch gesture to zoom.
+- Exploded view separates the case back, movement, dial, hands, sapphire, and bezel along the Z axis and reveals the hidden caseback signature.
+- Pause freezes the independent mechanics while leaving camera interaction available.
+- Steel, rose-gold, and DLC finishes alter the complete material system.
+- Four strap colors use a generated leather texture.
+- Mechanics speed changes the gear train, rotor, escapement, tourbillon, and complication animation rate.
+- Crown time offset adjusts displayed time from -12 to +12 hours.
+- The modeled crown follows the selected crown mode: Wind adds reserve; Set time advances the display by 15 minutes.
+- The modeled pushers start/stop and reset the chronograph.
+- Hovering or tapping major assemblies highlights them and opens a collision-aware technical label.
 
-## Source Map
+## Responsive behavior
+
+- Desktop uses a compact right-side technical control panel.
+- iPad and other coarse-pointer tablet layouts start collapsed so the crown, GMT ring, and date details remain visible.
+- Tablet and mobile controls expand into a bottom sheet with sticky primary actions, a visible scroll track, and a “more controls” cue.
+- Touch instructions automatically switch to swipe, pinch, and tap language.
+- Camera framing reacts to the open panel, while gentler orbit limits keep the movement readable at oblique angles.
+- The 3D scene is lazy-loaded and the production dependency graph is split into bounded vendor chunks.
+
+## Mechanical and visual systems
+
+- Multi-layer skeleton movement with six meshed wheels using visibly different tooth counts.
+- Tourbillon-style rotating cage, stepped escape wheel, pallet action, and oscillating hairspring.
+- Real-time hour, minute, seconds, and GMT hands.
+- Moon phase, power reserve, chronograph, peripheral date wheel, and GMT complication.
+- Procedural case, bezel, lugs, crown, pushers, screws, applied indices, lume, jewels, bridges, rotor, sapphire crystal, case back, and strap.
+- Restrained OpenAI-inspired detailing: six luminous dial nodes, three-dimensional knot-relief medallions, an O-series escapement bridge engraving, and a concealed caseback micro-engraving.
+- Physically based metal, ceramic, glass, enamel, jewel, lume, and leather materials.
+- Generated studio environment, multi-directional rim and fill lighting, ACES tone mapping, bloom, SMAA, adaptive DPR, shadows, and responsive camera framing.
+- Local favicon and touch icon; no missing runtime assets.
+
+## Source map
 
 ```text
 src/
@@ -84,7 +68,3 @@ src/
   vendor/        Three.js Timer compatibility adapter
   App.tsx        application state and control wiring
 ```
-
-## License
-
-MIT

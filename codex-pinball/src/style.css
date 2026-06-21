@@ -1,0 +1,410 @@
+:root {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  color: #f5fbff;
+  background: #02070c;
+  font-synthesis: none;
+  text-rendering: geometricPrecision;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#game {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+html,
+body {
+  min-height: 100%;
+  background:
+    radial-gradient(circle at 50% 15%, rgba(36, 174, 196, 0.12), transparent 32%),
+    linear-gradient(180deg, #071019 0%, #02070c 100%);
+}
+
+body {
+  position: fixed;
+  inset: 0;
+  overscroll-behavior: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#game {
+  position: absolute;
+  inset: 0;
+}
+
+canvas {
+  display: block;
+  margin: 0 auto;
+  image-rendering: auto;
+  outline: none;
+  box-shadow: 0 0 64px rgba(0, 0, 0, 0.72);
+}
+
+canvas:focus-visible {
+  box-shadow:
+    0 0 0 3px rgba(236, 251, 255, 0.92),
+    0 0 0 7px rgba(66, 217, 232, 0.55),
+    0 0 64px rgba(0, 0, 0, 0.72);
+}
+
+.sr-only {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+#touch-ui,
+#compact-hud {
+  display: none;
+}
+
+.touch-capable #game {
+  height: calc(100vh - 92px);
+  height: calc(100dvh - 92px);
+}
+
+.touch-capable #touch-ui {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.touch-utility {
+  position: fixed;
+  top: max(8px, env(safe-area-inset-top));
+  left: max(8px, env(safe-area-inset-left));
+  right: max(8px, env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.touch-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.touch-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(92px + env(safe-area-inset-bottom));
+  padding: 8px max(10px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  display: grid;
+  grid-template-columns: minmax(108px, 1fr) minmax(82px, 0.72fr) minmax(108px, 1fr);
+  gap: 10px;
+  background:
+    linear-gradient(180deg, rgba(2, 7, 12, 0), rgba(2, 7, 12, 0.9) 18%),
+    rgba(2, 7, 12, 0.9);
+  border-top: 1px solid rgba(66, 217, 232, 0.2);
+  pointer-events: auto;
+}
+
+.touch-button {
+  appearance: none;
+  border: 1px solid rgba(159, 182, 194, 0.62);
+  border-radius: 12px;
+  color: #ecfbff;
+  background: rgba(7, 19, 29, 0.9);
+  font: 700 14px/1 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 6px 18px rgba(0, 0, 0, 0.36);
+  cursor: pointer;
+  user-select: none;
+  touch-action: none;
+  pointer-events: auto;
+  transition: transform 80ms ease, background-color 80ms ease, border-color 80ms ease, box-shadow 80ms ease;
+}
+
+.touch-button:hover {
+  border-color: rgba(236, 251, 255, 0.9);
+  background: rgba(12, 34, 46, 0.96);
+}
+
+.touch-button:focus-visible {
+  outline: 3px solid rgba(255, 181, 71, 0.95);
+  outline-offset: 2px;
+}
+
+.touch-button:active,
+.touch-button.is-active {
+  transform: translateY(2px) scale(0.985);
+  background: rgba(22, 63, 78, 0.98);
+  border-color: #ecfbff;
+  box-shadow:
+    inset 0 0 18px rgba(66, 217, 232, 0.28),
+    0 2px 7px rgba(0, 0, 0, 0.42);
+}
+
+.touch-button:disabled {
+  opacity: 0.45;
+  cursor: default;
+  transform: none;
+}
+
+.utility-button {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  padding: 0;
+  font-size: 18px;
+  border-radius: 10px;
+  backdrop-filter: blur(8px);
+}
+
+.text-button {
+  width: 58px;
+  padding-inline: 6px;
+  font-size: 11px;
+}
+
+.action-button {
+  min-height: 68px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.action-button span {
+  font-size: 10px;
+  color: #a8c0cb;
+  letter-spacing: 0.16em;
+}
+
+.action-button strong {
+  font-size: clamp(14px, 4vw, 20px);
+  letter-spacing: 0.13em;
+}
+
+.left-flipper-button {
+  border-color: rgba(66, 217, 232, 0.8);
+  box-shadow:
+    inset 0 0 22px rgba(66, 217, 232, 0.1),
+    0 6px 18px rgba(0, 0, 0, 0.36);
+}
+
+.right-flipper-button {
+  border-color: rgba(237, 92, 255, 0.8);
+  box-shadow:
+    inset 0 0 22px rgba(237, 92, 255, 0.1),
+    0 6px 18px rgba(0, 0, 0, 0.36);
+}
+
+.launch-button {
+  border-color: rgba(255, 181, 71, 0.88);
+  color: #ffd58d;
+  box-shadow:
+    inset 0 0 22px rgba(255, 181, 71, 0.11),
+    0 6px 18px rgba(0, 0, 0, 0.36);
+}
+
+.compact-landscape #game {
+  top: 48px;
+  right: 126px;
+  bottom: 0;
+  left: 126px;
+  width: auto;
+  height: auto;
+  overflow: hidden;
+  border-inline: 1px solid rgba(66, 217, 232, 0.14);
+  background: rgba(2, 7, 12, 0.72);
+}
+
+.compact-landscape #game canvas {
+  position: absolute !important;
+  top: 0 !important;
+  left: 50% !important;
+  width: min(540px, calc(100vw - 268px)) !important;
+  height: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  transform: translate3d(-50%, var(--codex-focus-y, -220px), 0);
+  transform-origin: 50% 0;
+  box-shadow: 0 0 42px rgba(0, 0, 0, 0.8);
+  will-change: transform;
+}
+
+.compact-landscape #compact-hud {
+  position: fixed;
+  top: 0;
+  left: 154px;
+  right: 198px;
+  height: 48px;
+  z-index: 32;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  grid-template-rows: 24px 20px;
+  align-items: center;
+  column-gap: 12px;
+  padding: 3px 12px 2px;
+  background: rgba(2, 5, 8, 0.95);
+  border: 1px solid rgba(255, 181, 71, 0.56);
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+.compact-score {
+  grid-row: 1 / 3;
+  color: #ffc46b;
+  font-size: clamp(18px, 3.1vw, 26px);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 10px rgba(255, 181, 71, 0.34);
+}
+
+.compact-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #fff0c3;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.compact-alert {
+  overflow: hidden;
+  color: #8cf26b;
+  font-size: 10px;
+  line-height: 18px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.compact-landscape .touch-utility {
+  top: 3px;
+}
+
+.compact-landscape .touch-group {
+  gap: 3px;
+}
+
+.compact-landscape .utility-button {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border-radius: 9px;
+  font-size: 17px;
+}
+
+.compact-landscape .text-button {
+  width: 50px;
+  font-size: 10px;
+}
+
+.compact-landscape .touch-dock {
+  position: fixed;
+  inset: 48px 0 0;
+  height: auto;
+  padding: 0;
+  display: block;
+  border: 0;
+  background: none;
+  pointer-events: none;
+}
+
+.compact-landscape .action-button {
+  position: fixed;
+  width: 108px;
+  min-height: 0;
+  pointer-events: auto;
+}
+
+.compact-landscape .left-flipper-button {
+  left: max(10px, env(safe-area-inset-left));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  height: 96px;
+}
+
+.compact-landscape .right-flipper-button {
+  right: max(10px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  height: 96px;
+}
+
+.compact-landscape .launch-button {
+  right: max(10px, env(safe-area-inset-right));
+  top: 102px;
+  height: 72px;
+}
+
+.compact-landscape .action-button strong {
+  font-size: 16px;
+}
+
+
+@media (min-width: 600px) and (min-height: 600px) {
+  .touch-capable:not(.compact-landscape) .touch-utility {
+    top: max(10px, env(safe-area-inset-top));
+    bottom: calc(92px + env(safe-area-inset-bottom));
+    align-items: flex-start;
+  }
+
+  .touch-capable:not(.compact-landscape) .touch-group {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 520px) and (orientation: portrait) {
+  .touch-utility {
+    gap: 6px;
+  }
+
+  .touch-group {
+    gap: 4px;
+  }
+
+  .utility-button {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+  }
+
+  .text-button {
+    width: 52px;
+    font-size: 10px;
+  }
+
+  .touch-dock {
+    gap: 7px;
+    padding-inline: 7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .touch-button,
+  .compact-landscape #game canvas {
+    transition: none;
+  }
+}

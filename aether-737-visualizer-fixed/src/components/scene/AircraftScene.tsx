@@ -69,7 +69,19 @@ function SceneContents({ premiumEffects }: { premiumEffects: boolean }) {
   )
 }
 
+function hasUsableWebGL() {
+  if (typeof document === 'undefined') return true
+
+  try {
+    const canvas = document.createElement('canvas')
+    return Boolean(canvas.getContext('webgl2') || canvas.getContext('webgl'))
+  } catch {
+    return false
+  }
+}
+
 export function AircraftScene() {
+  const webglAvailable = useMemo(hasUsableWebGL, [])
   const premiumEligible = useMemo(() => {
     const cores = typeof navigator === 'undefined' ? 8 : navigator.hardwareConcurrency || 4
     const touchTablet = typeof window !== 'undefined' && window.matchMedia('(max-width: 1180px), (pointer: coarse)').matches
@@ -79,6 +91,16 @@ export function AircraftScene() {
   const selectPart = useAircraftStore((state) => state.selectPart)
   const hoverPart = useAircraftStore((state) => state.hoverPart)
   const dpr = useMemo<[number, number]>(() => premiumEffects ? [1, 1.8] : [0.75, 1.2], [premiumEffects])
+
+  if (!webglAvailable) {
+    return (
+      <div className="webgl-fallback" role="alert">
+        <span>WEBGL UNAVAILABLE</span>
+        <h1>The 3D scene could not initialize.</h1>
+        <p>Enable WebGL or open the visualizer in a browser with hardware-accelerated WebGL support.</p>
+      </div>
+    )
+  }
 
   return (
     <Canvas
@@ -94,7 +116,7 @@ export function AircraftScene() {
         gl.toneMapping = THREE.ACESFilmicToneMapping
         gl.toneMappingExposure = 1.08
         gl.shadowMap.enabled = premiumEffects
-        gl.shadowMap.type = premiumEffects ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap
+        gl.shadowMap.type = THREE.PCFShadowMap
         gl.localClippingEnabled = true
         scene.matrixWorldAutoUpdate = true
         gl.domElement.style.width = '100%'

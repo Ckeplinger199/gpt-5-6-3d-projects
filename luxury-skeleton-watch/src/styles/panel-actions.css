@@ -1,0 +1,112 @@
+.panel-quick {
+  position: relative;
+}
+
+.time-readout {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 5px 2px 14px;
+}
+
+.time-readout > span {
+  font-variant-numeric: tabular-nums;
+  font-size: 25px;
+  font-weight: 350;
+  letter-spacing: 0.045em;
+}
+
+.time-readout small {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.primary-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  padding-bottom: 10px;
+}
+
+.primary-actions button,
+.chronograph-controls button,
+.inspection-controls button,
+.full-width {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.045);
+  padding: 10px 8px;
+  color: #d7d9db;
+  font-size: 11px;
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.primary-actions button:hover,
+.chronograph-controls button:hover,
+.inspection-controls button:hover,
+.full-width:hover,
+.segmented-control button:hover {
+  border-color: rgba(212, 170, 100, 0.5);
+  color: #fff;
+}
+
+.primary-actions button:active,
+.chronograph-controls button:active,
+.inspection-controls button:active,
+.full-width:active {
+  transform: translateY(1px);
+}
+
+.primary-actions button.active,
+.chronograph-controls button.active,
+.segmented-control button.active {
+  border-color: rgba(212, 170, 100, 0.6);
+  background: rgba(212, 170, 100, 0.12);
+  color: var(--accent-bright);
+}
+
+.button-icon {
+  display: block;
+  min-height: 17px;
+  margin-bottom: 3px;
+  color: var(--accent);
+  font-size: 15px;
+  line-height: 1;
+}
+
+.telemetry-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  padding-bottom: 11px;
+}
+
+.telemetry-strip span {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+  padding: 8px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  border-radius: 9px;
+  background: rgba(0, 0, 0, 0.16);
+  text-align: center;
+}
+
+.telemetry-strip strong {
+  overflow: hidden;
+  color: #efe4d0;
+  font-size: 13px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.telemetry-strip small {
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}

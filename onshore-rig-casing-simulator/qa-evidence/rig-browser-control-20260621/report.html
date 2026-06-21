@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rig Browser Control Evidence</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #091217;
+        color: #e7f7f8;
+        line-height: 1.5;
+      }
+      main {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 32px 20px 48px;
+      }
+      h1, h2 {
+        margin: 0 0 12px;
+        line-height: 1.15;
+      }
+      h1 {
+        font-size: 30px;
+      }
+      h2 {
+        margin-top: 28px;
+        font-size: 20px;
+      }
+      p {
+        margin: 0 0 14px;
+      }
+      a {
+        color: #58e7f0;
+      }
+      code {
+        color: #9af5cf;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+        background: #0d1f27;
+      }
+      th, td {
+        padding: 9px 10px;
+        border: 1px solid #21434e;
+        vertical-align: top;
+      }
+      th {
+        text-align: left;
+        color: #9feef3;
+        background: #102b35;
+      }
+      .ok {
+        color: #9af5cf;
+        font-weight: 700;
+      }
+      .warn {
+        color: #ffd37a;
+        font-weight: 700;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+        margin-top: 12px;
+      }
+      .shot {
+        border: 1px solid #244a56;
+        background: #0d1f27;
+        padding: 10px;
+      }
+      .shot img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border: 1px solid #17323b;
+      }
+      .shot strong {
+        display: block;
+        margin-top: 8px;
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Onshore Rig Browser Control Evidence</h1>
+      <p><span class="ok">Pass:</span> Chrome/Playwright drove the live Vite app on port 5197 through desktop controls, mobile drawers, and a high-wind scenario. The production verify/build command also passed.</p>
+      <p>Machine-readable evidence: <a href="./browser-control-results.json">browser-control-results.json</a> and <a href="./logs/console-events.json">console-events.json</a>.</p>
+
+      <h2>Verification</h2>
+      <table>
+        <thead>
+          <tr><th>Check</th><th>Result</th><th>Evidence</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>npm run verify</code></td><td class="ok">Passed</td><td>Logic checks passed; Vite production build completed.</td></tr>
+          <tr><td>Desktop WebGL surface</td><td class="ok">Passed</td><td>Canvas reported WebGL available at 1440 x 900; screenshots captured rendered rig scene.</td></tr>
+          <tr><td>Primary controls</td><td class="ok">Passed</td><td>START moved RIG READY to STAGE CASING; PAUSE showed PAUSED; RESUME returned to MAKEUP CONNECTION; RESET restored RIG READY.</td></tr>
+          <tr><td>E-Stop interlock</td><td class="ok">Passed</td><td>E-STOP changed state to E-STOP, disabled mode, and reset cleared the latch.</td></tr>
+          <tr><td>Speed and camera controls</td><td class="ok">Passed</td><td>Speed slider updated to 3.5x; Power Tongs camera became active.</td></tr>
+          <tr><td>Manual controls</td><td class="ok">Passed</td><td>Manual mode enabled direct controls; Select Joint and Stage Joint produced MANUAL states and log entries.</td></tr>
+          <tr><td>Mobile drawers</td><td class="ok">Passed</td><td>430 x 932 viewport opened SCENE, OPS, and DATA panels with zero horizontal overflow in DOM metrics.</td></tr>
+          <tr><td>High-wind scenario</td><td class="ok">Passed</td><td>Scenario selected <code>high_wind</code>, START entered WIND HOLD at 38.5 mph.</td></tr>
+          <tr><td>Console/network</td><td class="warn">Minor issue</td><td>Browser console logged a generic 404 twice; direct curl identified missing <code>/favicon.ico</code>. No page errors were observed.</td></tr>
+          <tr><td>Cleanup</td><td class="ok">Passed</td><td>Vite server was stopped; no listener remained on TCP 5197.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Screenshots</h2>
+      <div class="grid">
+        <a class="shot" href="./screenshots/01-initial-desktop.png"><img src="./screenshots/01-initial-desktop.png" alt="Initial desktop rig scene" /><strong>Initial desktop</strong></a>
+        <a class="shot" href="./screenshots/04-camera-power-tongs.png"><img src="./screenshots/04-camera-power-tongs.png" alt="Power Tongs camera view" /><strong>Power Tongs camera</strong></a>
+        <a class="shot" href="./screenshots/06-estop.png"><img src="./screenshots/06-estop.png" alt="E-Stop state" /><strong>E-Stop</strong></a>
+        <a class="shot" href="./screenshots/09-manual-stage.png"><img src="./screenshots/09-manual-stage.png" alt="Manual stage joint state" /><strong>Manual stage</strong></a>
+        <a class="shot" href="./screenshots/12-mobile-data.png"><img src="./screenshots/12-mobile-data.png" alt="Mobile data drawer" /><strong>Mobile DATA drawer</strong></a>
+        <a class="shot" href="./screenshots/13-scenario-high-wind.png"><img src="./screenshots/13-scenario-high-wind.png" alt="High wind scenario wind hold" /><strong>High-wind scenario</strong></a>
+      </div>
+    </main>
+  </body>
+</html>

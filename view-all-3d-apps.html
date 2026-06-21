@@ -147,6 +147,9 @@
         <a href="http://localhost:5204/" target="_blank" rel="noreferrer">Latent Engine</a>
         <a href="http://localhost:5205/" target="_blank" rel="noreferrer">Aether 737</a>
         <a href="http://localhost:5206/" target="_blank" rel="noreferrer">Fab Cleanroom</a>
+        <a href="http://localhost:5207/" target="_blank" rel="noreferrer">Pit Wall</a>
+        <a href="http://localhost:5208/" target="_blank" rel="noreferrer">F2004 V10</a>
+        <a href="http://localhost:5209/" target="_blank" rel="noreferrer">Houston</a>
       </nav>
     </header>
     <main>
@@ -155,43 +158,371 @@
           <h2>Autonomous Car Factory Robot Cell</h2>
           <a href="http://localhost:5201/" target="_blank" rel="noreferrer">Open</a>
         </div>
-        <iframe title="Autonomous Car Factory Robot Cell" src="http://localhost:5201/"></iframe>
+        <iframe title="Autonomous Car Factory Robot Cell" data-src="http://localhost:5201/"></iframe>
       </section>
       <section>
         <div class="bar">
           <h2>Onshore Rig Casing Simulator</h2>
           <a href="http://localhost:5202/" target="_blank" rel="noreferrer">Open</a>
         </div>
-        <iframe title="Onshore Rig Casing Simulator" src="http://localhost:5202/"></iframe>
+        <iframe title="Onshore Rig Casing Simulator" data-src="http://localhost:5202/"></iframe>
       </section>
       <section>
         <div class="bar">
           <h2>Autonomous Megaport Terminal</h2>
           <a href="http://localhost:5203/" target="_blank" rel="noreferrer">Open</a>
         </div>
-        <iframe title="Autonomous Megaport Terminal" src="http://localhost:5203/"></iframe>
+        <iframe title="Autonomous Megaport Terminal" data-src="http://localhost:5203/"></iframe>
       </section>
       <section>
         <div class="bar">
           <h2>GPT-5.6 Latent Engine</h2>
           <a href="http://localhost:5204/" target="_blank" rel="noreferrer">Open</a>
         </div>
-        <iframe title="GPT-5.6 Latent Engine" src="http://localhost:5204/"></iframe>
+        <iframe title="GPT-5.6 Latent Engine" data-src="http://localhost:5204/"></iframe>
       </section>
       <section>
         <div class="bar">
           <h2>Aether 737 Visualizer</h2>
           <a href="http://localhost:5205/" target="_blank" rel="noreferrer">Open</a>
         </div>
-        <iframe title="Aether 737 Visualizer" src="http://localhost:5205/"></iframe>
+        <iframe title="Aether 737 Visualizer" data-src="http://localhost:5205/"></iframe>
       </section>
       <section>
         <div class="bar">
           <h2>Autonomous Semiconductor Fab Cleanroom</h2>
           <a href="http://localhost:5206/" target="_blank" rel="noreferrer">Open</a>
         </div>
-        <iframe title="Autonomous Semiconductor Fab Cleanroom" src="http://localhost:5206/"></iframe>
+        <iframe title="Autonomous Semiconductor Fab Cleanroom" data-src="http://localhost:5206/"></iframe>
+      </section>
+      <section>
+        <div class="bar">
+          <h2>Pit Wall Endurance Command</h2>
+          <a href="http://localhost:5207/" target="_blank" rel="noreferrer">Open</a>
+        </div>
+        <iframe title="Pit Wall Endurance Command" data-src="http://localhost:5207/"></iframe>
+      </section>
+      <section>
+        <div class="bar">
+          <h2>F2004 V10 Engine Lab</h2>
+          <a href="http://localhost:5208/" target="_blank" rel="noreferrer">Open</a>
+        </div>
+        <iframe title="F2004 V10 Engine Lab" data-src="http://localhost:5208/"></iframe>
+      </section>
+      <section>
+        <div class="bar">
+          <h2>Downtown Houston 3D City Explorer</h2>
+          <a href="http://localhost:5209/" target="_blank" rel="noreferrer">Open</a>
+        </div>
+        <iframe title="Downtown Houston 3D City Explorer" data-src="http://localhost:5209/"></iframe>
       </section>
     </main>
+    <script>
+      const apps = [
+        ['orbital-shipyard-command', '3D Orbital Shipyard Simulator', 'Orbital construction yard with drones, cranes, modules, and live command telemetry.'],
+        ['f2004-v10-engine-lab', '3D Ferrari F2004 Engine Simulator', 'F2004 V10 engine lab with moving internals and telemetry.'],
+        ['ai-warehouse-swarm-command', '3D Warehouse Robot Simulator', 'AMR warehouse swarm, throughput panels, charging, routes, and order flow.'],
+        ['downtown-houston-3d', '3D Houston City Explorer', 'Downtown Houston 3D city explorer.'],
+        ['mega-tbm-command', 'Mega Tunnel Boring Machine', 'Underground TBM command surface with cutterhead, jacks, conveyors, and rescue state.'],
+        ['codex-pinball', 'Codex Pinball', 'Playable pinball build served from the first package.'],
+        ['neon-loft-life', 'Neon Loft Life', 'Enhanced 3D loft life sim with character studio, A* pathfinding, build/buy, and persistence.'],
+        ['autonomous-car-factory-robot-cell', 'Autonomous Car Factory Robot Cell', 'Robot cell manufacturing simulator.'],
+        ['onshore-rig-casing-simulator', 'Onshore Rig Casing Simulator', 'Rig and casing operations simulator.'],
+        ['autonomous-megaport-terminal', 'Autonomous Megaport Terminal', 'Container port automation simulator.'],
+        ['gpt-5.6-latent-engine', 'GPT-5.6 Latent Engine', 'Latent engine visualizer.'],
+        ['aether-737-visualizer-fixed', 'Aether 737 Visualizer', 'Aircraft systems visualizer.'],
+        ['autonomous-semiconductor-fab-cleanroom', 'Autonomous Semiconductor Fab Cleanroom', 'Semiconductor fab cleanroom simulator.'],
+        ['pit-wall-endurance-command', 'Pit Wall Endurance Command', 'Race pit wall command simulator.'],
+        ['luxury-skeleton-watch', 'Luxury Skeleton Watch', 'Mechanical watch visualizer.'],
+      ];
+
+      const hostBase = location.origin.startsWith('http') && location.port === '5230' ? '' : 'http://localhost:5230';
+      const appUrl = (slug) => `${hostBase}/p/${slug}/`;
+      const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;',
+      })[char]);
+
+      document.head.insertAdjacentHTML('beforeend', `
+        <style>
+          body { min-height: 100vh; }
+          header { align-items: center; }
+          nav { flex: 0 0 auto; }
+          nav a { display: none; }
+          .open-current {
+            display: inline-flex;
+            align-items: center;
+            min-height: 34px;
+            padding: 7px 10px;
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            background: #151922;
+            color: var(--accent);
+          }
+          .open-current[aria-disabled="true"] {
+            color: #687282;
+            pointer-events: none;
+          }
+          main.selector-shell {
+            display: grid;
+            grid-template-columns: minmax(280px, 370px) minmax(0, 1fr);
+            gap: 0;
+            min-height: calc(100vh - 59px);
+            padding: 0;
+          }
+          .selector-panel {
+            min-height: 0;
+            border-right: 1px solid var(--line);
+            background: #0c1017;
+            overflow: auto;
+          }
+          .selector-toolbar {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            display: grid;
+            gap: 9px;
+            padding: 12px;
+            border-bottom: 1px solid var(--line);
+            background: rgba(12, 16, 23, 0.96);
+          }
+          .selector-toolbar input {
+            min-height: 38px;
+            width: 100%;
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            background: #111722;
+            color: var(--text);
+            padding: 0 11px;
+            font: inherit;
+            outline: none;
+          }
+          .selector-toolbar input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(102, 217, 199, 0.13);
+          }
+          .selector-count {
+            color: var(--muted);
+            font-size: 12px;
+          }
+          .app-list {
+            display: grid;
+            gap: 8px;
+            padding: 10px;
+          }
+          .app-card {
+            display: grid;
+            grid-template-columns: 34px 1fr;
+            gap: 3px 9px;
+            min-height: 82px;
+            width: 100%;
+            padding: 11px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--panel);
+            color: var(--text);
+            text-align: left;
+            cursor: pointer;
+            font: inherit;
+          }
+          .app-card span {
+            grid-row: 1 / span 2;
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 760;
+          }
+          .app-card strong {
+            font-size: 14px;
+            line-height: 1.18;
+          }
+          .app-card small {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.3;
+          }
+          .app-card:hover,
+          .app-card:focus-visible,
+          .app-card.is-active {
+            border-color: var(--accent);
+            background: #15202a;
+            outline: none;
+          }
+          .viewer {
+            min-width: 0;
+            min-height: 0;
+            display: grid;
+            grid-template-rows: auto 1fr;
+            background: #050608;
+          }
+          .viewer-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            min-height: 44px;
+            padding: 9px 12px;
+            border-bottom: 1px solid var(--line);
+            background: #0f131b;
+          }
+          .viewer-title {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-weight: 720;
+          }
+          .viewer-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+          }
+          .viewer-actions button,
+          .viewer-actions a {
+            min-height: 31px;
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            background: #151c27;
+            color: var(--text);
+            padding: 6px 9px;
+            font: inherit;
+            text-decoration: none;
+            cursor: pointer;
+          }
+          .viewer-actions button:disabled {
+            color: #667080;
+            cursor: not-allowed;
+          }
+          .stage {
+            position: relative;
+            min-height: 520px;
+          }
+          .stage iframe {
+            display: none;
+            width: 100%;
+            height: 100%;
+            min-height: calc(100vh - 103px);
+            border: 0;
+            background: #000;
+          }
+          .stage iframe.is-loaded {
+            display: block;
+          }
+          .empty-state {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            padding: 28px;
+            text-align: center;
+            color: var(--muted);
+          }
+          .empty-state[hidden] {
+            display: none;
+          }
+          .empty-state strong {
+            display: block;
+            margin-bottom: 6px;
+            color: var(--text);
+            font-size: 18px;
+          }
+          @media (max-width: 840px) {
+            main.selector-shell { grid-template-columns: 1fr; }
+            .selector-panel { max-height: 42vh; border-right: 0; border-bottom: 1px solid var(--line); }
+            .stage iframe { min-height: 58vh; }
+          }
+        </style>
+      `);
+
+      const nav = document.querySelector('nav');
+      nav.insertAdjacentHTML('beforeend', '<a class="open-current" id="openCurrent" href="#" target="_blank" rel="noreferrer" aria-disabled="true">Open full page</a>');
+
+      const cardMarkup = apps.map(([slug, title, desc], index) => `
+        <button class="app-card" type="button" data-slug="${escapeHtml(slug)}">
+          <span>${String(index + 1).padStart(2, '0')}</span>
+          <strong>${escapeHtml(title)}</strong>
+          <small>${escapeHtml(desc)}</small>
+        </button>
+      `).join('');
+
+      const main = document.querySelector('main');
+      main.className = 'selector-shell';
+      main.innerHTML = `
+        <aside class="selector-panel" aria-label="3D app selector">
+          <div class="selector-toolbar">
+            <input id="filter" type="search" placeholder="Filter apps" autocomplete="off">
+            <span class="selector-count" id="count">${apps.length} apps ready on localhost:5230</span>
+          </div>
+          <div class="app-list">${cardMarkup}</div>
+        </aside>
+        <section class="viewer" aria-label="Selected app preview">
+          <div class="viewer-bar">
+            <div class="viewer-title" id="viewerTitle">No app loaded</div>
+            <div class="viewer-actions">
+              <button id="unload" type="button" disabled>Unload</button>
+            </div>
+          </div>
+          <div class="stage">
+            <div class="empty-state" id="emptyState"><div><strong>Select an app</strong><span>The app iframe is created only after you pick a project.</span></div></div>
+            <iframe id="appFrame" title="Selected 3D app"></iframe>
+          </div>
+        </section>
+      `;
+
+      const frame = document.getElementById('appFrame');
+      const viewerTitle = document.getElementById('viewerTitle');
+      const empty = document.getElementById('emptyState');
+      const openCurrent = document.getElementById('openCurrent');
+      const unload = document.getElementById('unload');
+      const filter = document.getElementById('filter');
+      const count = document.getElementById('count');
+      const cards = Array.from(document.querySelectorAll('.app-card'));
+
+      function selectApp(slug) {
+        const app = apps.find(([candidate]) => candidate === slug);
+        if (!app) return;
+        const [, title] = app;
+        const url = appUrl(slug);
+        cards.forEach((card) => card.classList.toggle('is-active', card.dataset.slug === slug));
+        viewerTitle.textContent = title;
+        frame.title = title;
+        frame.src = url;
+        frame.classList.add('is-loaded');
+        empty.hidden = true;
+        openCurrent.href = url;
+        openCurrent.removeAttribute('aria-disabled');
+        unload.disabled = false;
+        history.replaceState(null, '', '#' + slug);
+      }
+
+      function unloadApp() {
+        cards.forEach((card) => card.classList.remove('is-active'));
+        frame.removeAttribute('src');
+        frame.classList.remove('is-loaded');
+        viewerTitle.textContent = 'No app loaded';
+        empty.hidden = false;
+        openCurrent.href = '#';
+        openCurrent.setAttribute('aria-disabled', 'true');
+        unload.disabled = true;
+        history.replaceState(null, '', location.pathname);
+      }
+
+      cards.forEach((card) => card.addEventListener('click', () => selectApp(card.dataset.slug)));
+      unload.addEventListener('click', unloadApp);
+      filter.addEventListener('input', () => {
+        const query = filter.value.trim().toLowerCase();
+        let visible = 0;
+        cards.forEach((card) => {
+          const app = apps.find(([slug]) => slug === card.dataset.slug);
+          const match = !query || app.join(' ').toLowerCase().includes(query);
+          card.hidden = !match;
+          if (match) visible += 1;
+        });
+        count.textContent = `${visible} of ${apps.length} apps`;
+      });
+
+      if (location.hash.slice(1)) selectApp(location.hash.slice(1));
+    </script>
   </body>
 </html>

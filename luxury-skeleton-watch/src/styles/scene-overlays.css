@@ -1,0 +1,165 @@
+.hover-label {
+  position: fixed;
+  z-index: 30;
+  width: min(276px, calc(100vw - 24px));
+  pointer-events: none;
+  border: 1px solid rgba(212, 170, 100, 0.28);
+  border-radius: 10px;
+  background: rgba(9, 11, 13, 0.92);
+  padding: 10px 12px;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(15px);
+  animation: label-in 130ms ease-out both;
+  transition: left 90ms linear, top 90ms linear;
+}
+
+.hover-label strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #f1ddba;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.hover-label span {
+  display: block;
+  color: #a2a8ad;
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+@keyframes label-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.spec-plaque {
+  position: absolute;
+  z-index: 10;
+  top: 25px;
+  left: 27px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.spec-plaque > span {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(212, 170, 100, 0.38);
+  border-radius: 50%;
+  color: var(--accent-bright);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 13px;
+}
+
+.knot-badge {
+  background: radial-gradient(circle at 42% 35%, rgba(212, 170, 100, 0.1), rgba(9, 11, 14, 0.7));
+  box-shadow: inset 0 0 18px rgba(212, 170, 100, 0.06), 0 8px 26px rgba(0, 0, 0, 0.26);
+}
+
+.knot-badge svg {
+  width: 29px;
+  height: 29px;
+  overflow: visible;
+}
+
+.spec-plaque div {
+  display: grid;
+  gap: 2px;
+}
+
+.spec-plaque strong {
+  color: #d8d5cf;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.spec-plaque small {
+  color: #777e84;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.interaction-hint {
+  position: absolute;
+  z-index: 10;
+  left: 50%;
+  bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  color: rgba(207, 211, 214, 0.62);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.interaction-hint i {
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.loading-screen {
+  position: absolute;
+  z-index: 50;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  pointer-events: none;
+  background: #07090c;
+  opacity: 1;
+  transition: opacity 700ms ease 180ms, visibility 0s linear 880ms;
+}
+
+.loading-screen.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loading-screen span {
+  color: #838a90;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.loading-mark {
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(212, 170, 100, 0.18);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: assemble 900ms linear infinite;
+}
+
+@keyframes assemble {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid rgba(240, 207, 145, 0.75);
+  outline-offset: 2px;
+}

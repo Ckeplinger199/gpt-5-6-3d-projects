@@ -8,7 +8,7 @@ export class AudioEngine {
     this.lastWeldAt = 0;
   }
 
-  async ensureStarted() {
+  async ensureStarted(timeoutMs = 450) {
     if (!this.context) {
       const AudioContext = window.AudioContext || window.webkitAudioContext;
       if (!AudioContext) return false;
@@ -31,8 +31,20 @@ export class AudioEngine {
       this.humGain.connect(this.master);
       this.humOscillator.start();
     }
-    if (this.context.state === 'suspended') await this.context.resume();
-    return true;
+    if (this.context.state !== 'suspended') return true;
+
+    try {
+      await Promise.race([
+        this.context.resume(),
+        new Promise((resolve) => {
+          window.setTimeout(() => resolve(false), timeoutMs);
+        }),
+      ]);
+    } catch {
+      return false;
+    }
+
+    return this.context.state === 'running';
   }
 
   setMuted(muted) {

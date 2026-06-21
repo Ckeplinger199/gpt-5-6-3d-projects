@@ -349,6 +349,7 @@ export class HMI {
     this.manualToolButton.textContent = this.toolActiveManual ? 'TOOL ACTIVE' : 'TOOL ACTUATE';
 
     this.startButton.disabled = fsm.eStopped || fsm.manual || this.app.safetyFence.gateOpen || (fsm.running && !fsm.userPaused);
+    this.startButton.innerHTML = fsm.userPaused ? '<span>▶</span>RESUME' : '<span>▶</span>START';
     this.modeButton.disabled = fsm.eStopped;
     this.pauseButton.disabled = !fsm.running || fsm.eStopped || fsm.manual || fsm.interlocked;
     this.pauseButton.innerHTML = fsm.userPaused ? '<span>▶</span>RESUME' : '<span>Ⅱ</span>PAUSE';

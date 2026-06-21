@@ -43,30 +43,22 @@ export function usePartInteraction(
   activePart: PartInteractionProps['activePart'],
   onPartHover: PartInteractionProps['onPartHover'],
 ) {
-  const showInfo = (x: number, y: number) => {
+  const show = (event: ThreeEvent<PointerEvent>) => {
+    event.stopPropagation()
+    document.body.style.cursor = 'pointer'
     const info: HoverInfo = {
       id,
       label,
       detail,
-      x,
-      y,
+      x: event.clientX,
+      y: event.clientY,
     }
     onPartHover(info)
   }
 
-  const show = (event: ThreeEvent<PointerEvent>) => {
-    event.stopPropagation()
-    if (event.pointerType === 'touch') {
-      showInfo(event.clientX, event.clientY)
-      return
-    }
-    document.body.style.cursor = 'pointer'
-    showInfo(event.clientX, event.clientY)
-  }
-
   const hide = (event: ThreeEvent<PointerEvent>) => {
     event.stopPropagation()
-    if (event.pointerType !== 'touch') document.body.style.cursor = 'default'
+    document.body.style.cursor = 'default'
     onPartHover(null)
   }
 
@@ -76,10 +68,6 @@ export function usePartInteraction(
       onPointerOver: show,
       onPointerMove: show,
       onPointerOut: hide,
-      onClick: (event: ThreeEvent<MouseEvent>) => {
-        event.stopPropagation()
-        showInfo(event.clientX, event.clientY)
-      },
     },
   }
 }
@@ -89,7 +77,6 @@ interface ScrewProps {
   radius?: number
   depth?: number
   color?: string
-  slotColor?: string
   rotation?: number
 }
 
@@ -98,7 +85,6 @@ export function Screw({
   radius = 0.11,
   depth = 0.09,
   color = '#c6cdd1',
-  slotColor = '#34383b',
   rotation = 0,
 }: ScrewProps) {
   return (
@@ -114,12 +100,8 @@ export function Screw({
           envMapIntensity={1.8}
         />
       </mesh>
-      <mesh position-z={depth / 2 + 0.015}>
-        <torusGeometry args={[radius * 0.72, radius * 0.045, 8, 34]} />
-        <meshPhysicalMaterial color="#f2e2bc" metalness={1} roughness={0.18} envMapIntensity={1.75} />
-      </mesh>
       <RoundedBox args={[radius * 1.25, radius * 0.18, 0.018]} radius={0.01} position-z={depth / 2 + 0.012}>
-        <meshStandardMaterial color={slotColor} metalness={0.8} roughness={0.35} />
+        <meshStandardMaterial color="#34383b" metalness={0.8} roughness={0.35} />
       </RoundedBox>
     </group>
   )
@@ -165,8 +147,6 @@ interface CanvasLabelProps {
   opacity?: number
   letterSpacing?: number
   align?: CanvasTextAlign
-  lineHeight?: number
-  rotationZ?: number
   renderOrder?: number
 }
 
@@ -179,20 +159,18 @@ export function CanvasLabel({
   opacity = 1,
   letterSpacing = 3,
   align = 'center',
-  lineHeight,
-  rotationZ = 0,
   renderOrder = 20,
 }: CanvasLabelProps) {
   const textKey = lines.join('\u0000')
   const texture = useMemo(
-    () => createTextTexture(textKey.split('\u0000'), { color, font, letterSpacing, align, lineHeight }),
-    [align, color, font, letterSpacing, lineHeight, textKey],
+    () => createTextTexture(textKey.split('\u0000'), { color, font, letterSpacing, align }),
+    [align, color, font, letterSpacing, textKey],
   )
 
   useEffect(() => () => texture.dispose(), [texture])
 
   return (
-    <mesh position={position} rotation-z={rotationZ} renderOrder={renderOrder}>
+    <mesh position={position} renderOrder={renderOrder}>
       <planeGeometry args={size} />
       <meshBasicMaterial
         map={texture}

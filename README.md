@@ -17,6 +17,8 @@ The common thread is procedural scene construction. These projects do not depend
 | [`autonomous-car-factory-robot-cell`](autonomous-car-factory-robot-cell/) | Vite, Three.js | Industrial robot-cell simulator with a six-axis robot, conveyor, clamp bank, weld/inspection/pick-place programs, interlocks, and HMI controls. |
 | [`onshore-rig-casing-simulator`](onshore-rig-casing-simulator/) | Vite, Three.js | Onshore casing-running visualization with rig equipment, crew choreography, safety/fault scenarios, telemetry, and manual equipment controls. |
 | [`luxury-skeleton-watch`](luxury-skeleton-watch/) | React, TypeScript, React Three Fiber, Drei, Three.js | Asterion H-01 procedural luxury skeleton watch with openworked calibre, crown/chronograph controls, exploded layers, and responsive inspection UI. |
+| [`downtown-houston-3d`](downtown-houston-3d/) | React, TypeScript, React Three Fiber, Drei, Three.js | Procedural downtown Houston explorer with skyline districts, Buffalo Bayou, light rail, traffic, pedestrians, overlays, and camera modes. |
+| [`neon-loft-life`](neon-loft-life/) | React, TypeScript, React Three Fiber, Drei, Three.js, Zustand | Enhanced 3D loft life sim with autonomous roommates, character studio, A* pathfinding, build/buy, save/load persistence, and responsive HUD panels. |
 
 ## GPT-5.6: The Latent Engine
 
@@ -153,6 +155,47 @@ npm run build
 npm run dev
 ```
 
+## Downtown Houston 3D City Explorer
+
+![Downtown Houston 3D City Explorer](docs/images/downtown-houston-3d-city-explorer.png)
+
+`downtown-houston-3d` is a navigable procedural miniature of downtown Houston built with React, TypeScript, Vite, Three.js, React Three Fiber, Drei, and post-processing. It opens directly into the live city scene rather than a landing page.
+
+The scene includes a dense office core, Buffalo Bayou, trails, bridges, a moving boat, Main Street light rail stations and train, Theater District blocks, Discovery Green-inspired park space, convention facilities, arena and ballpark districts, Market Square, City Hall, POST-inspired structures, roads, sidewalks, crosswalks, traffic lights, storefronts, skybridges, rooftop equipment, and animated city life.
+
+The explorer UI controls real scene state: traffic flow, transit routes, pedestrian density, building labels, district boundaries, day/night cycle, time of day, simulation pause/resume, and five camera modes including skyline, street walk, drone orbit, transit follow, and night flyover. A reduced renderer is available with `?quality=low` for constrained WebGL environments.
+
+Run it:
+
+```bash
+cd downtown-houston-3d
+npm install
+npm run lint:types
+npm run build
+npm run dev
+```
+
+## Neon Loft Life
+
+![Neon Loft Life](docs/images/neon-loft-life.png)
+
+![Neon Loft Life character studio](docs/images/neon-loft-life-character-creator.png)
+
+`neon-loft-life` is a browser-based 3D life-simulation vertical slice built with React, TypeScript, Vite, React Three Fiber, Three.js, and Zustand. The enhanced build adds a five-stage character studio, live 3D resident preview, furniture-aware A* pathfinding, route replanning, and dynamic household persistence while keeping the loft, furniture, characters, HUD panels, object interactions, and build/buy systems procedurally modeled.
+
+The simulation includes Nova, Jax, Maya, and created residents with independent needs, moods, traits, skills, relationships, action queues, contextual autonomy, time controls, bills, remote-work income, save/load persistence, and responsive desktop/mobile controls. Build/buy mode supports catalog filtering, prices, grid snapping, rotation, move/sell/cancel behavior, obstacle-aware placement, and navigation obstacle updates.
+
+Run it:
+
+```bash
+cd neon-loft-life
+npm install
+npm test
+npm run lint
+npm run build
+npm run dev
+```
+
 ## Repository Layout
 
 ```text
@@ -164,8 +207,10 @@ npm run dev
 ├── docs/
 │   ├── images/
 │   └── index.html
+├── downtown-houston-3d/
 ├── gpt-5.6-latent-engine/
 ├── luxury-skeleton-watch/
+├── neon-loft-life/
 ├── onshore-rig-casing-simulator/
 ├── scripts/
 └── x-demos/

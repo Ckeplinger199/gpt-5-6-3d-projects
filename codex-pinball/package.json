@@ -1,0 +1,21 @@
+{
+  "name": "codex-pinball",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "verify": "node tests/verify.mjs"
+  },
+  "dependencies": {
+    "phaser": "3.90.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.3",
+    "playwright": "^1.61.0",
+    "typescript": "5.8.3",
+    "vite": "^6.4.3"
+  }
+}

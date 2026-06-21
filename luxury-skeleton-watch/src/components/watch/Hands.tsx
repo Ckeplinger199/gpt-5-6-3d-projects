@@ -73,9 +73,6 @@ export function Hands({
           <RoundedBox args={[0.11, 0.64, 0.05]} radius={0.025} position-y={-0.32}>
             <meshPhysicalMaterial color="#3e88b8" metalness={1} roughness={0.2} />
           </RoundedBox>
-          <RoundedBox args={[0.16, 0.42, 0.052]} radius={0.035} position-y={-0.7}>
-            <meshPhysicalMaterial color="#77c9ef" metalness={1} roughness={0.16} clearcoat={0.7} />
-          </RoundedBox>
         </group>
 
         <group ref={hour} position-z={0.07}>
@@ -94,9 +91,6 @@ export function Hands({
           <RoundedBox args={[0.105, 1.25, 0.035]} radius={0.025} position-y={1.02} position-z={-0.012}>
             <meshStandardMaterial color="#c5f5db" emissive="#83f0bf" emissiveIntensity={2.2} toneMapped={false} />
           </RoundedBox>
-          <RoundedBox args={[0.18, 0.5, 0.035]} radius={0.035} position-y={-0.43} position-z={0.012}>
-            <meshPhysicalMaterial color={palette.accentLight} metalness={1} roughness={0.15} clearcoat={0.8} />
-          </RoundedBox>
         </group>
 
         <group ref={minute} position-z={0.16}>
@@ -114,9 +108,6 @@ export function Hands({
           </mesh>
           <RoundedBox args={[0.08, 2.04, 0.032]} radius={0.022} position-y={1.46} position-z={-0.012}>
             <meshStandardMaterial color="#c5f5db" emissive="#83f0bf" emissiveIntensity={2.1} toneMapped={false} />
-          </RoundedBox>
-          <RoundedBox args={[0.14, 0.58, 0.034]} radius={0.032} position-y={-0.5} position-z={0.012}>
-            <meshPhysicalMaterial color={palette.accentLight} metalness={1} roughness={0.15} clearcoat={0.8} />
           </RoundedBox>
         </group>
 

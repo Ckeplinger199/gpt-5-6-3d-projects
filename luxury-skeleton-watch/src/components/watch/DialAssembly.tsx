@@ -77,23 +77,6 @@ export function DialAssembly({
     onPartHover,
   )
   const indexAngles = useMemo(() => Array.from({ length: 12 }, (_, index) => (index / 12) * Math.PI * 2), [])
-  const minuteNumerals = useMemo(
-    () =>
-      Array.from({ length: 12 }, (_, index) => ({
-        angle: (index / 12) * Math.PI * 2,
-        label: String(index === 0 ? 60 : index * 5).padStart(2, '0'),
-        cardinal: index % 3 === 0,
-      })),
-    [],
-  )
-  const gmtNumerals = useMemo(
-    () =>
-      [2, 6, 10, 14, 18, 22].map((label) => ({
-        angle: (label / 24) * Math.PI * 2,
-        label: String(label).padStart(2, '0'),
-      })),
-    [],
-  )
 
   useEffect(
     () => () => {
@@ -151,32 +134,6 @@ export function DialAssembly({
           color="#587a9b"
           majorColor="#8fc2ed"
         />
-        {minuteNumerals.map(({ angle, label, cardinal }) => (
-          <CanvasLabel
-            key={label}
-            lines={[label]}
-            position={[Math.sin(angle) * 4.0, Math.cos(angle) * 4.0, 0.565]}
-            size={[0.34, 0.14]}
-            color={cardinal ? palette.accentLight : '#9faab0'}
-            font="800 42px Inter, Arial, sans-serif"
-            letterSpacing={1.4}
-            opacity={cardinal ? 0.82 : 0.58}
-            rotationZ={-angle}
-          />
-        ))}
-        {gmtNumerals.map(({ angle, label }) => (
-          <CanvasLabel
-            key={`gmt-${label}`}
-            lines={[label]}
-            position={[Math.sin(angle) * 3.52, Math.cos(angle) * 3.52, 0.535]}
-            size={[0.27, 0.11]}
-            color="#79b7df"
-            font="800 34px Inter, Arial, sans-serif"
-            letterSpacing={1}
-            opacity={0.46}
-            rotationZ={-angle}
-          />
-        ))}
         <LuminousNodeRing />
 
         {indexAngles.map((angle, index) => {
@@ -215,31 +172,6 @@ export function DialAssembly({
             />
           </mesh>
         ))}
-        {[
-          [-2.45, 0.18, 0.48, -0.78, 0.58],
-          [-0.03, 2.88, 0.49, 0.04, 0.74],
-          [0.88, 0.72, 0.48, -0.85, 0.5],
-          [-2.18, -2.62, 0.46, -1.08, 0.58],
-        ].map(([x, y, z, rotation, length], index) =>
-          Array.from({ length: 3 }, (_, stripe) => (
-            <RoundedBox
-              key={`${index}-${stripe}`}
-              args={[length, 0.028, 0.018]}
-              radius={0.01}
-              position={[x + (stripe - 1) * 0.16, y + (stripe - 1) * 0.08, z]}
-              rotation-z={rotation}
-            >
-              <meshPhysicalMaterial
-                color={index === 1 ? '#ffe0a0' : palette.polished}
-                metalness={1}
-                roughness={0.11}
-                transparent
-                opacity={0.46}
-                envMapIntensity={2.1}
-              />
-            </RoundedBox>
-          )),
-        )}
 
         <RoundedBox args={[2.82, 0.62, 0.15]} radius={0.15} smoothness={5} position={[0, 3.24, 0.34]} castShadow>
           <meshPhysicalMaterial color={palette.shadowMetal} metalness={1} roughness={0.24} clearcoat={0.68} />
@@ -256,7 +188,7 @@ export function DialAssembly({
           />
         </group>
         <CanvasLabel
-          lines={['ASTERION CALIBRE', 'H-SERIES ESCAPEMENT']}
+          lines={['OPENAI CALIBRE', 'O-SERIES ESCAPEMENT']}
           position={[0.35, 3.25, 0.435]}
           size={[1.78, 0.43]}
           color={palette.accentLight}
@@ -293,12 +225,7 @@ export function DialAssembly({
           activePart={activePart}
           onPartHover={onPartHover}
         />
-        <DateWindow
-          finish={finish}
-          timeOffsetMinutes={timeOffsetMinutes}
-          activePart={activePart}
-          onPartHover={onPartHover}
-        />
+        <DateWindow finish={finish} activePart={activePart} onPartHover={onPartHover} />
 
         {[
           [-3.28, 0.94, 0.46],
